@@ -163,7 +163,21 @@ Variables dependientes: `precio_frec_media`, `temp_media_c`, `precipitacion_mm`,
 | **`temporada`** | Traza de Pillai | **0.6221** | 4 | 128.00 | 52.68 | $3.66 \times 10^{-26}$ | **Rechaza $H_0$** |
 
 - **Por qué MANOVA ≠ múltiples ANOVA:** evalúa las 4 variables simultáneamente considerando sus correlaciones y mantiene el error Tipo I global en 5 % (4 ANOVA aislados lo inflarían a $1 - 0.95^4 = 18.55\ \%$).
-- **Supuesto de covarianzas (Prueba M de Box):** $M = 159.61, \chi^2 = 150.84, gl = 30, p < 0.0001$ (heterogeneidad presente; la Traza de Pillai confirma las diferencias con máxima robustez).
+- **Supuesto de covarianzas (Prueba M de Box):** $M = 159.61, \chi^2 = 150.84, gl = 30, p < 0.0001$ (rechazado), sumado a la no normalidad multivariada y autocorrelación temporal. Por rigor estadístico (Puerta 3), el **MANOVA clásico se reclasifica como EXPLORATORIO** (no se publica solo por Pillai) y se respalda con **PERMANOVA** (1,999 permutaciones: `estado` $\text{pseudo-}F = 36.38, R^2 = 0.4526, p = 0.0005$; `temporada` $\text{pseudo-}F = 24.04, R^2 = 0.1521, p = 0.0005$), clasificado como **APROBADO CON LIMITACIONES**.
+
+---
+
+## 4. Puerta 3: Validación de supuestos estadísticos
+
+Se incorporó formalmente la **Puerta 3 de supuestos** antes de publicar cualquier conclusión inferencial del proyecto. El detalle completo de pruebas, alternativas metodológicas y justificaciones se documenta en [`docs/E3/puerta3_supuestos.md`](puerta3_supuestos.md).
+
+| Análisis | Supuesto | Prueba | Resultado | Decisión |
+|---|---|---|---|---|
+| **MANOVA** | Normalidad multivariada | Mardia y Henze-Zirkler | Mardia $\chi^2 = 786.09, z = 13.95$; HZ = 2.7749 ($p < 0.0001$) | **EXPLORATORIO** (sustituido por **PERMANOVA**: **APROBADO CON LIMITACIONES**) |
+| **MANOVA** | Homogeneidad de matrices de covarianza | M de Box | $M = 159.61, \chi^2 = 150.84, gl = 30, p < 0.0001$ | **EXPLORATORIO** (no se publica solo por Pillai; respaldado con PERMANOVA + PERMDISP) |
+| **ANOVA de dos vías** | Normalidad de residuos | Shapiro-Wilk | Original: $W = 0.9514, p = 1.17 \times 10^{-17}$; `log`: $p = 0.0015$ | **NO PUBLICABLE** (clásico); sustituido por **OLS con clusters por mes** (**APROBADO CON LIMITACIONES** para estado; **EXPLORATORIO** para temporada e interacción) |
+| **ANOVA de dos vías** | Homogeneidad de varianzas e independencia | Levene y Durbin-Watson | Levene $F = 34.99$ (`log`: $61.01$), $DW = 0.0623$ | **NO PUBLICABLE** (clásico); con 136 clusters por estado-mes solo `origen_estado` ($p = 1.32 \times 10^{-32}$) permanece confirmado al 5 % |
+| **Pronóstico** (`ARIMA(2,0,0)`) | Estabilidad de varianza de residuos | ARCH-LM, Breusch-Pagan, Levene y Shapiro-Wilk | ARCH-LM $p = 0.892$; BP $p = 0.879$; Levene 2024 vs. 2025–26 $p = 0.0639$; Shapiro $p < 0.0001$ | **APROBADO CON LIMITACIONES** (sin heterocedasticidad formal al 5 %, pero caída visual de DE y no-normalidad; intervalos 95 % son orientativos) |
 
 ## 3. Mapa de Componentes Principales y Presentación para el Cliente
 
