@@ -1,0 +1,11 @@
+Criterio,Diseño Completo 2⁴,Diseño Fraccionado 2⁴⁻¹
+Número de factores,4,4
+Niveles por factor,2,2
+Combinaciones experimentales,16,8
+Réplicas por combinación,2,2
+Número total de corridas,32,16
+Corridas ahorradas,0 (referencia),"16 corridas (8 combinaciones, 50 %)"
+Resolución,Completa (sin alias),Resolución IV (I = ABCD)
+Efectos principales estimables,"4 (A, B, C, D libres)","4 (A+BCD, B+ACD, C+ABD, D+ABC)"
+Interacciones de 2do orden estimables,"6 independientes (AB, AC, AD, BC, BD, CD)","0 independientes (3 pares confundidos: AB+CD, AC+BD, AD+BC)"
+R² ajustado del modelo,0.99826,0.99877

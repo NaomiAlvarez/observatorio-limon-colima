@@ -1,0 +1,8 @@
+Concepto,Resultado
+Combinación óptima,"A = -1 (Solo base), B = +1 (max_depth=16), C = -1 (min_samples_leaf=1), D = +1 (n_estimators=120)"
+Tipo de confirmación,Real (5 réplicas independientes sobre partición Fold_3 no vista en el 2⁴)
+Respuesta predicha (modelo DOE),"1.3214 $/kg (IP 95%: [1.1703, 1.4724])"
+Respuesta observada (confirmación),1.3648 ± 0.0108 $/kg
+Diferencia (Observada − Predicha),+0.0434 $/kg (3.29 %)
+¿Dentro del IP 95%?,Sí
+Conclusión,Óptimo respaldado con evidencia real: el RMSE observado (1.3648 $/kg) difiere solo +0.0434 $/kg (3.29 %) del predicho (1.3214 $/kg) y mantiene una reducción >70% respecto al nivel base.
