@@ -203,4 +203,4 @@ La puerta se ejecuta al terminar `python src\pipeline.py`, o de forma independie
 - Gonzalo Fletes Vazquez 
 
 Materia: Ingeniería de Datos. Docente: Armando Roman Gallardo Heredia.
-Materia: Analisis Estadisticaos para la Ciencia de Datos. Docente: Monico Joel Sanchez Velasco
+Materia: Analisis Estadisticos para la Ciencia de Datos. Docente: Monico Joel Sanchez Velasco
