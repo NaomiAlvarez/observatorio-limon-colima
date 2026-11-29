@@ -21,3 +21,4 @@ Fecha,Fase,TiempoInicio,TiempoFin,Interrupciones,TiempoNeto(min),Notas
 2026-11-27,Test,12:15,13:15,0,60,"Ejecución de benchmarks N=5 (baseline vs optimizado), suite de pruebas unitarias pytest y validación de integridad"
 2026-11-27,Docs,13:15,14:00,0,45,"Generación automatizada de reportes comparativos de rendimiento, análisis estadístico y documentación técnica E3"
 2026-11-28,ETL,00:30,02:10,0,100,"Análisis de series de tiempo U3-E1: preparación de datasets, caracterización, descomposición multiplicativa, ADF/KPSS, ACF/PACF, correlación cruzada preblanqueada y notebook ejecutado en docs/U3-E1/"
+2026-11-29,ETL,15:25,16:35,0,70,"Diseño de Experimentos U4-E2: factorial 2^3 con bloques, ANOVA de dos vías con interacción y alternativas robustas, diseños 2^4 vs 2^(4-1) con alias, diagnóstico de residuos, óptimo y confirmación real en docs/E2/diseno_experimentos.ipynb"
