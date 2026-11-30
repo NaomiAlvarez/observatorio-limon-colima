@@ -1,0 +1,7 @@
+Concepto,Resultado
+Esquema,Bloques temporales contiguos
+Bloque confirmación (Bloque 3),"2025-11-07 a 2026-11-10 (n=1229, 252 fechas)"
+Combinación óptima,"A=-1, B=-1, C=-1, D=+1"
+RMSE predicho (DOE),"6.6292 $/kg (IP 95%: [6.1745, 7.0839])"
+RMSE observado (5 semillas),6.6210 ± 0.0163 $/kg
+Diferencia,-0.0082 $/kg

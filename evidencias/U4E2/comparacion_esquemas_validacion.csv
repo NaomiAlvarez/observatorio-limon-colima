@@ -1,0 +1,4 @@
+Esquema,Mejor_RMSE_2^4,Peor_RMSE_2^4,Efecto_B,Combinacion_optima,RMSE_confirmacion,Criterio_optimo
+Original: KFold(shuffle=True) [posible fuga],1.2878,4.8171,-2.8296 (p=0.0000e+00),"A=-1, B=+1, C=-1, D=+1",1.3648 ± 0.0108,Referencia
+GroupKFold (por fecha),1.1077,4.8347,-3.0226 (p=2.0331e-35),"A=-1, B=+1, C=-1, D=+1",1.1880 ± 0.0072,SE SOSTIENE
+Bloques temporales contiguos,6.5983,7.1279,+0.3738 (p=1.4485e-05),"A=-1, B=-1, C=-1, D=+1",6.6210 ± 0.0163,CAMBIA
