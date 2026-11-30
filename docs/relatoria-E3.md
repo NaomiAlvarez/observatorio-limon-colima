@@ -19,7 +19,7 @@ Registro `calidad/tiempo-Naomi.csv` (525 min / 8.75 h) y `calidad/tiempo-Gonzalo
 2. **Sustituir pruebas paramétricas al fallar supuestos:** se descartó publicar MANOVA clásico solo por Pillai y ANOVA clásico/Kruskal-Wallis; se adoptaron **PERMANOVA** (1,999 permutaciones) y **OLS de 2 vías con 136 clusters estado-mes**.
 3. **Estandarizar antes del PCA y conservar faltantes estructurales:** se descartó PCA sin escalar (`produccion_ton` varianza $1.54\times 10^{11}$ vs. $3.0$ en `precio_rural_kg`) e imputar con cero los 81 rezagos vacíos.
 
-Puerta 3 de supuestos: detalle completo en [`docs/E3/puerta3_supuestos.md`](E3/puerta3_supuestos.md) (MANOVA clásico exploratorio → PERMANOVA aprobado con limitaciones; ANOVA 2 vías clásico no publicable → clusters estado-mes aprobado con limitaciones para estado y exploratorio para temporada/interacción; pronóstico ARIMA aprobado con limitaciones).
+Puerta 3 de supuestos: detalle completo en [`docs/E3/puerta3_supuestos.md`](E3/puerta3_supuestos.md) (MANOVA clásico exploratorio → PERMANOVA aprobado con limitaciones; ANOVA 2 vías clásico no publicable → clusters estado-mes aprobado con limitaciones para estado y exploratorio para temporada/interacción; pronóstico ARIMA, factorial $2^4$ y PCA aprobados con limitaciones).
 
 ## 4. Qué salió mal y cómo lo corregimos
 **Defectos (`calidad/defectos-*.csv`):**

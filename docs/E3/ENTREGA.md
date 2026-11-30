@@ -143,8 +143,8 @@ Factores categóricos: `estado` (Colima, Guerrero, Michoacán, Sinaloa; se exclu
 - **Mardia (Asimetría):** $b_{1,p} = 34.6802, \chi^2 = 786.09, gl = 84, p < 0.0001$ → **Rechaza $H_0$**.
 - **Mardia (Curtosis):** $b_{2,p} = 89.8580, z = 13.95, p < 0.0001$ → **Rechaza $H_0$**.
 - **Henze-Zirkler:** $HZ = 2.7749, p < 0.0001$ → **Rechaza $H_0$**.
-- **Atípicos multivariados (Mahalanobis, $\chi^2_{7, 0.99} = 18.48$):** 4 observaciones reales (`2024-09 Guerrero` con 1,108.1 mm y \$41.25/kg, $D^2 = 62.12$; `2026-11 Michoacán`, $D^2 = 33.17$; `2026-10 Colima`, $D^2 = 24.44$; `2024-02 Colima`, $D^2 = 19.24$).
-- **Efecto en análisis posteriores:** no invalida el PCA geométrico; en MANOVA obliga a priorizar la **Traza de Pillai** por su robustez.
+- **Atípicos multivariados (Mahalanobis, $\chi^2_{7, 0.99} = 18.48$):** 4 observaciones reales. Solo `2024-09 Guerrero` ($D^2 = 62.12$, 16 cotizaciones, 1,108.1 mm y \$41.25/kg) corresponde a un evento extremo de lluvia y precio; los otros 3 son meses parciales o de baja captura (`2026-11 Michoacán` con 18 cotizaciones, $D^2 = 33.17$; `2026-10 Colima` con 4 cotizaciones, $D^2 = 24.44$; `2024-02 Colima` con 4 cotizaciones, $D^2 = 19.24$).
+- **Efecto en análisis posteriores:** no invalida el PCA geométrico (clasificado como **APROBADO CON LIMITACIONES** por variables estructurales en PC1 y meses parciales); en MANOVA, junto con M de Box y la autocorrelación temporal, impide publicar el MANOVA clásico solo por Pillai (ver `docs/E3/puerta3_supuestos.md`).
 
 ### C) Análisis de Componentes Principales — PCA estandarizado (`fig03_scree_plot_pca.png`, `fig04_biplot_pca.png`)
 
@@ -182,14 +182,16 @@ Se incorporó formalmente la **Puerta 3 de supuestos** antes de publicar cualqui
 | **ANOVA de dos vías** | Normalidad de residuos | Shapiro-Wilk | Original: $W = 0.9514, p = 1.17 \times 10^{-17}$; `log`: $p = 0.0015$ | **NO PUBLICABLE** (clásico); sustituido por **OLS con clusters por mes** (**APROBADO CON LIMITACIONES** para estado; **EXPLORATORIO** para temporada e interacción) |
 | **ANOVA de dos vías** | Homogeneidad de varianzas e independencia | Levene y Durbin-Watson | Levene $F = 34.99$ (`log`: $61.01$), $DW = 0.0623$ | **NO PUBLICABLE** (clásico); con 136 clusters por estado-mes solo `origen_estado` ($p = 1.32 \times 10^{-32}$) permanece confirmado al 5 % |
 | **Pronóstico** (`ARIMA(2,0,0)`) | Estabilidad de varianza de residuos | ARCH-LM, Breusch-Pagan, Levene y Shapiro-Wilk | ARCH-LM $p = 0.892$; BP $p = 0.879$; Levene 2024 vs. 2025–26 $p = 0.0639$; Shapiro $p < 0.0001$ | **APROBADO CON LIMITACIONES** (sin heterocedasticidad formal al 5 %, pero caída visual de DE y no-normalidad; intervalos 95 % son orientativos) |
+| **Factorial $2^4$ y confirmación** (E2) | Residuos y validación | Shapiro-Wilk, Levene, Durbin-Watson y esquema CV | SW $p = 0.8094$, Levene $p = 0.0520$, $DW = 1.3367$, 0 atípicos; `KFold(shuffle=True)` diario | **APROBADO CON LIMITACIONES** (supuestos residuales cumplidos, pero posible fuga temporal por `shuffle`) |
+| **PCA estandarizado** (E3) | Escala y estructura | Estandarización Z y análisis de cargas | PC1 39.56 %, PC2 26.41 %, PC3 12.80 % (acum. 78.77 %) | **APROBADO CON LIMITACIONES** (PC1 dominada por variables anuales/captura e incluye meses parciales) |
 
 ## 3. Mapa de Componentes Principales y Presentación para el Cliente
 
 ![Mapa de Componentes Principales del Observatorio del Limón](../../evidencias/U5E3/fig05_mapa_componentes_cliente.png)
 
 ### Lectura ejecutiva para el cliente
-1. **Patrones clave:** Cada estado productor tiene un perfil propio y bien separado; el mercado del limón no es homogéneo entre regiones ni entre temporadas.
-2. **Variables relacionadas:** Mayor producción estatal se traduce directamente en mayor flujo de cotizaciones en centrales de abasto ($r = 0.87$); la temporada de lluvias coincide con temperaturas nocturnas más cálidas. En contraste, el precio mayorista mensual no se explica de forma lineal por la lluvia o temperatura del mismo mes.
-3. **Significado de los ejes:** El eje horizontal (**PC1, 39.6 %**) representa el **tamaño productivo y dinamismo comercial**; el eje vertical (**PC2, 26.4 %**) refleja la **estacionalidad climática (Lluvias arriba, Secas abajo)**; un tercer eje (**PC3, 12.8 %**) captura el **nivel propio del precio mayorista**.
-4. **Grupos observables:** **Michoacán** lidera en escala y volumen (derecha); **Colima** ocupa una posición intermedia-alta con estabilidad térmica; **Guerrero** combina menor volumen con lluvias intensas y precios mayoristas más elevados; **Sinaloa** destaca por inviernos más frescos y precios mayoristas más bajos.
-5. **Toma de decisiones:** Permite diseñar estrategias diferenciadas por origen (diversificando compras entre estados complementarios para amortiguar picos de precio) y simplificar el tablero del observatorio de 7 métricas a 3 indicadores principales sin perder casi el 80 % de la información.
+1. **Patrones clave:** Cada estado productor tiene un perfil diferenciado (respaldado por **PERMANOVA**, aprobado con limitaciones en la Puerta 3; el MANOVA clásico queda solo como referencia exploratoria).
+2. **Variables relacionadas:** Mayor producción estatal coincide con mayor flujo de cotizaciones ($r = 0.874$); la temporada de lluvias coincide con noches más cálidas ($r = 0.422$). En contraste, el precio mayorista mensual no se explica linealmente por la lluvia o temperatura del mismo mes.
+3. **Significado de los ejes:** El eje horizontal (**PC1, 39.56 %**) mezcla variables anuales constantes por estado (`produccion_ton`, `precio_rural_kg`; 2026 imputado con 2025) y `n_cotizaciones` (dependiente de captura SNIIM), por lo que separa sobre todo por identidad estructural de cada estado; el eje vertical (**PC2, 26.41 %**) refleja la **estacionalidad climática (Lluvias arriba, Secas abajo)**; **PC3 (12.80 %)** captura el **nivel propio del precio mayorista**.
+4. **Grupos observables:** Se distinguen cuatro agrupaciones estatales descriptivas (**Michoacán**, **Colima**, **Guerrero** y **Sinaloa**) que reflejan principalmente escala estructural y clima, no únicamente comportamientos confirmados de mercado.
+5. **Toma de decisiones:** Permite diferenciar estrategias por origen y temporada, y simplificar el tablero de 7 métricas a 3 ejes principales reteniendo **78.77 %** de la varianza (con las limitaciones documentadas en `docs/E3/puerta3_supuestos.md`).
