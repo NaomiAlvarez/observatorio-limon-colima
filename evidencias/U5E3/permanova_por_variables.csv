@@ -1,0 +1,12 @@
+Analisis,n,Estado_pseudoF,Estado_R2,Estado_p,Temporada_pseudoF,Temporada_R2,Temporada_p
+A) 4 variables (control),136,36.3837,0.4526,0.0005,24.0416,0.1521,0.0005
+B) Solo precio_frec_media,136,65.5177,0.5982,0.0005,0.0122,0.0001,0.921
+C) Clima (temp_media_c + precipitacion_mm),136,9.4308,0.1765,0.0005,57.8727,0.3016,0.0005
+D) Sin n_cotizaciones (precio + clima),136,20.4295,0.3171,0.0005,33.7328,0.2011,0.0005
+E) Solo n_cotizaciones,136,268.6168,0.8593,0.0005,0.6946,0.0052,0.4125
+Individual: precio_frec_media,136,65.5177,0.5982,0.0005,0.0122,0.0001,0.921
+Individual: temp_media_c,136,14.7725,0.2514,0.0005,17.1678,0.1136,0.0005
+Individual: precipitacion_mm,136,4.9792,0.1017,0.0015,128.5766,0.4897,0.0005
+Individual: n_cotizaciones,136,268.6168,0.8593,0.0005,0.6946,0.0052,0.4125
+Sensibilidad A) 4 vars sin parciales,130,38.8222,0.4803,0.0005,22.9437,0.152,0.0005
+Sensibilidad B) Solo precio sin parciales,130,62.0039,0.5962,0.0005,0.0504,0.0004,0.8175

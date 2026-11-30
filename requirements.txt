@@ -9,3 +9,6 @@ openpyxl
 pandera
 pytest
 statsmodels
+scikit-learn
+seaborn
+matplotlib

@@ -19,7 +19,7 @@ Registro `calidad/tiempo-Naomi.csv` (525 min / 8.75 h) y `calidad/tiempo-Gonzalo
 2. **Sustituir pruebas paramétricas al fallar supuestos:** se descartó publicar MANOVA clásico solo por Pillai y ANOVA clásico/Kruskal-Wallis; se adoptaron **PERMANOVA** (1,999 permutaciones) y **OLS de 2 vías con 136 clusters estado-mes**.
 3. **Estandarizar antes del PCA y conservar faltantes estructurales:** se descartó PCA sin escalar (`produccion_ton` varianza $1.54\times 10^{11}$ vs. $3.0$ en `precio_rural_kg`) e imputar con cero los 81 rezagos vacíos.
 
-Puerta 3 de supuestos: detalle completo en [`docs/E3/puerta3_supuestos.md`](E3/puerta3_supuestos.md) (MANOVA clásico exploratorio → PERMANOVA aprobado con limitaciones; ANOVA 2 vías clásico no publicable → clusters estado-mes aprobado con limitaciones para estado y exploratorio para temporada/interacción; pronóstico ARIMA, factorial $2^4$ y PCA aprobados con limitaciones).
+Puerta 3 de supuestos: detalle completo en [`docs/E3/puerta3_supuestos.md`](E3/puerta3_supuestos.md) (MANOVA clásico y factorial $2^4$ exploratorios; PERMANOVA, clusters estado-mes para estado, ARIMA y PCA aprobados con limitaciones; ANOVA 2 vías clásico no publicable).
 
 ## 4. Qué salió mal y cómo lo corregimos
 **Defectos (`calidad/defectos-*.csv`):**
@@ -31,10 +31,10 @@ Puerta 3 de supuestos: detalle completo en [`docs/E3/puerta3_supuestos.md`](E3/p
 - `defectos-Gonzalo.csv` **#8** (2026-11-28, 3 min): fuga de datos al diagnosticar ARIMA en toda la serie → recalculado solo en 27 meses de entrenamiento (`2c299a5`).
 
 **Limitaciones verificadas:**
-- **(a)** En `docs/U3-E1/analisis_series_tiempo.ipynb`, celdas 39, 40, 42, 44 y 46 (sección 13) sin salida guardada (`outputs: []`); **pendiente** re-ejecutarlas.
+- **(a)** En `docs/U3-E1/analisis_series_tiempo.ipynb`, sección 13 re-ejecutada completa con 0 celdas vacías y 0 discrepancias (`3ffd603`); **corregido**.
 - **(b)** En `docs/E3/analisis_multivariado.ipynb`, 3 de 4 atípicos de Mahalanobis son meses parciales (`2026-11 Michoacán` 18 cot.; `2024-02` y `2026-10 Colima` 4 cot. c/u); **declarado**.
 - **(c)** En E3, `produccion_ton` (+0.540) y `precio_rural_kg` (+0.349) son anuales por estado-año y `n_cotizaciones` (+0.492) depende de captura, dominando PC1 (39.56 %); **declarado**.
-- **(d)** En `docs/E2/diseno_experimentos.ipynb`, `KFold(n_splits=3, shuffle=True, random_state=42)` sobre precios diarios puede introducir fuga temporal y subestimar el RMSE (1.29–1.36 \$/kg); **pendiente**.
+- **(d)** Fuga en E2 **revisada con GroupKFold y bloques temporales** (Sec. 18): en `GroupKFold` se sostuvo `B=+1` (RMSE `1.11` / conf. `1.19`), pero en bloques cronológicos **cambió** a `B=-1` (efecto `+0.3738`, RMSE `6.60` / conf. `6.62 $/kg`) → $2^4$ pasa a **EXPLORATORIO**.
 - **(e)** Colima suma **33 meses** (`2024-02` a `2026-10`), 3 bajo los 36 pedidos; **declarado**.
 
 ## 5. Qué aprendimos
