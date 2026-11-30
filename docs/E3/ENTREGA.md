@@ -72,7 +72,11 @@ La distribución actual está preparada dentro del repositorio. El repositorio G
 | Licencia | `LICENSE-DATASET.txt` |
 | Datasheet | `docs/E3/datasheet.md` |
 | Ficha de entrega | `docs/E3/ENTREGA.md` |
-| Relatoría | `docs/relatoria-E3.md` |
+| Puerta 3 de supuestos | `docs/E3/puerta3_supuestos.md` |
+| Relatoría E3 (equipo, integrada) | `docs/relatoria-E3.md` |
+| Notebook U3-E1 (Series de tiempo) | `docs/U3-E1/analisis_series_tiempo.ipynb` (`evidencias/U3E1/`) |
+| Notebook U4-E2 (Diseño de experimentos) | `docs/E2/diseno_experimentos.ipynb` (`evidencias/U4E2/`) |
+| Notebook U5-E3 (Análisis multivariado) | `docs/E3/analisis_multivariado.ipynb` (`evidencias/U5E3/`) |
 
 ## 6. Resultados de rendimiento E3
 
