@@ -47,6 +47,7 @@ Publicar el MANOVA paramétrico apoyándose únicamente en la robustez de la Tra
 - **Decisión final:**
   - **MANOVA paramétrico clásico:** **EXPLORATORIO**.
   - **PERMANOVA (alternativa no paramétrica):** **APROBADO CON LIMITACIONES** — confirma una separación fuerte del perfil multivariado por estado ($R^2 = 45.3\ \%$) y temporada ($R^2 = 15.2\ \%$), con dos limitaciones documentadas: dispersión desigual entre estados (PERMDISP $p = 0.0162$) y autocorrelación temporal entre meses consecutivos.
+- **Descomposición por variables (ver Sección 7 de `docs/E3/analisis_multivariado.ipynb` y `evidencias/U5E3/permanova_por_variables.csv`):** el efecto de **`estado`** en precio solo alcanza $R^2 = 0.5982$ ($p = 0.0005$; $0.5962$ sin 6 meses parciales) y sin `n_cotizaciones` se mantiene fuerte ($R^2 = 0.3171, p = 0.0005$), mientras que el efecto de **`temporada` (`Lluvias/Secas`)** proviene del clima ($R^2 = 0.3016, p = 0.0005$) y es prácticamente nulo en el precio ($R^2 = 0.0001, p = 0.9210$). Por separado, los 12 meses calendario explican $R^2 = 0.3069$ ($p = 0.0005$) del precio centrado por estado (patrón **EXPLORATORIO** por contar solo con 2–3 observaciones por celda y autocorrelación temporal).
 
 ---
 
