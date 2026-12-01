@@ -11,7 +11,8 @@ mediante una arquitectura de capas **Bronce → Plata → Oro**.
 | E0 | Ingesta y capa Bronce (datos crudos con bitácora) | `e0` | Entregada |
 | E1 | Limpieza y preprocesamiento, integración, Puerta de Calidad y capa Plata | `e1` | Entregada |
 | E2 | Fuente especializada (geoespacial/clima), Capa Oro y Linaje Bronce-Plata-Oro | `e2` | Fase técnica completada |
-| E3 | Optimización, dataset limpio, licencia y documentación de entrega | `e3` | Entregada |
+| E3 | Optimización, dataset limpio, licencia, análisis estadístico (Puerta 3) y relatoría | `e3` | Entregada (actualizar tag `e3` al commit final) |
+| TDL / Demo | Tablero Streamlit, CI/seguridad, captura diaria, SQA/ISO/PSP, Sello TDL y Demo Day | `feat/sello-tdl-demo` | En preparación (6/10 criterios TDL cumplidos; 3 pendientes de CI/despliegue; 1 por muestra diaria) |
 
 Documentación de E2:
 
@@ -24,7 +25,17 @@ Documentación de E3:
 - [Datasheet](docs/E3/datasheet.md)
 - [Ficha de entrega E3](docs/E3/ENTREGA.md)
 - [Relatoría E3](docs/relatoria-E3.md)
+- [Puerta 3 de supuestos estadísticos](docs/E3/puerta3_supuestos.md)
 - [Licencia del dataset](LICENSE-DATASET.txt)
+
+Documentación de Calidad, Sello TDL y Demo Day:
+
+- [Solicitud del Sello TRUSTED DATA LAB](docs/sello-tdl.md)
+- [Fiabilidad y disponibilidad (14 días)](docs/calidad/fiabilidad.md)
+- [Plan SQA (IEEE 730)](docs/calidad/plan-sqa.md) · [Requerimientos verificables](docs/calidad/requerimientos.md)
+- [Evaluación ISO/IEC 25010 y 25012](docs/calidad/iso-25010-25012.md)
+- [Autoevaluación MoProSoft/CMMI, PSP y DataOps](docs/calidad/procesos-psp.md)
+- [Demo Day: Reporte cliente](docs/demo/reporte-inteligencia-cliente.md) · [Guion 7 min](docs/demo/guion-pitch-7min.md) · [Modelo de negocio](docs/demo/modelo-negocio.md) · [Plan B](docs/demo/plan-b-demo.md)
 
 Avance de la E1:
 
@@ -137,11 +148,40 @@ una captura; para regenerarlos todos localmente y sin conexión:
 python src\metadatos.py
 ```
 
-La suite unitaria también es offline y se ejecuta con:
+La suite unitaria (26 pruebas) también es offline y se ejecuta con:
 
 ```powershell
-python -m unittest discover -s tests -v
+pytest -v
 ```
+
+Para calcular las métricas de fiabilidad y disponibilidad de los últimos 14 días:
+
+```powershell
+python src\fiabilidad.py
+```
+
+## Tablero público (Streamlit)
+
+El tablero interactivo (`tablero/app.py`) cuenta con 4 páginas: **Precio y pronóstico ARIMA**, **Mapa PCA y estacionalidad**, **Calidad de datos y cuarentena** y **Estado del Sello TDL**. Lee exclusivamente de `data/oro/` y `evidencias/` (sin recomputar modelos pesados).
+
+### Ejecución local
+
+```powershell
+pip install -r requirements.txt
+streamlit run tablero/app.py
+```
+
+### Despliegue en Streamlit Community Cloud
+
+1. Subir la rama actualizada al repositorio en GitHub (`main` o `feat/sello-tdl-demo`).
+2. Entrar a [share.streamlit.io](https://share.streamlit.io) e iniciar sesión con GitHub.
+3. Seleccionar **New app**, elegir este repositorio, la rama deseada y como archivo principal `tablero/app.py`.
+4. Confirmar que `requirements.txt` está en la raíz del repositorio y hacer clic en **Deploy**.
+
+## Integración continua y captura automática
+
+- **CI y seguridad (`.github/workflows/ci.yml`):** se dispara en cada `push` y `pull_request` ejecutando `ruff`, `pytest --cov=src --cov-fail-under=60`, validación de calidad Pandera, `pip-audit` y `gitleaks`.
+- **Captura diaria (`.github/workflows/captura.yml`):** corre diariamente a las `12:00 UTC` (y bajo demanda con `workflow_dispatch`) usando `src/ejecutar_captura_diaria.py`, registrando cada ejecución en `calidad/bitacora_ejecuciones.csv` con control de concurrencia y `git pull --rebase --autostash`.
 
 ## Pipeline de la E1
 
