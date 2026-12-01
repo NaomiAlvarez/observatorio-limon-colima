@@ -1,12 +1,16 @@
-name: Captura de datos
+name: Captura diaria de datos
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 12 * * 1"   # cada lunes a las 12:00 UTC
+    - cron: "0 12 * * *"   # todos los días a las 12:00 UTC (06:00 hora Colima)
 
 permissions:
   contents: write
+
+concurrency:
+  group: captura-diaria-datos
+  cancel-in-progress: false
 
 jobs:
   captura:
@@ -15,24 +19,25 @@ jobs:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Python
+      - name: Configurar Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
 
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Capturar precios SNIIM (últimos 14 días)
-        run: python src/sniim_captura.py --ultimos-dias 14
+      - name: Ejecutar captura diaria y registrar bitácora de ejecuciones
+        run: python src/ejecutar_captura_diaria.py
 
-      - name: Capturar producción SIAP (solo años nuevos)
-        run: python src/siap_captura.py
-
-      - name: Guardar datos nuevos en el repositorio
+      - name: Guardar datos nuevos y bitácora con rebase seguro
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bronce
-          git diff --cached --quiet || git commit -m "Captura automática $(date -u +%F)"
-          git push
+          git add data/bronce calidad/bitacora_ejecuciones.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(captura): captura diaria automática $(date -u +%F)"
+            git pull --rebase --autostash origin ${{ github.ref_name }}
+            git push origin HEAD:${{ github.ref_name }}
+          fi
