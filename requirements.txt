@@ -12,3 +12,5 @@ statsmodels
 scikit-learn
 seaborn
 matplotlib
+streamlit
+plotly
