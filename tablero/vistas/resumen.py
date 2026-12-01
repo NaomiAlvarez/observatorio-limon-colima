@@ -1,0 +1,97 @@
+"""Vista 1: Resumen ejecutivo (portada del observatorio)."""
+
+from __future__ import annotations
+
+import streamlit as st
+
+from tablero.componentes.graficas import grafica_precio_y_pronostico
+from tablero.componentes.tarjetas import nota_que_significa, tarjeta_kpi
+from tablero.datos import (
+    cargar_pronostico_colima,
+    cargar_serie_colima,
+    obtener_ultima_captura,
+)
+
+
+def render() -> None:
+    st.title("Observatorio del precio del limón en Colima")
+    st.caption(
+        "Pregunta central: ¿qué esperar del precio al mayoreo del limón mexicano de Colima, "
+        "en qué se diferencia de otros estados productores y qué tan confiables son los datos?"
+    )
+
+    ultima_captura = obtener_ultima_captura()
+    st.info(f"Última captura registrada en bitácoras públicas: **{ultima_captura}**")
+
+    df_hist = cargar_serie_colima()
+    df_pron = cargar_pronostico_colima()
+
+    if df_hist.empty:
+        st.warning(
+            "No se encontró `data/series_tiempo/serie_colima_univariada.csv`. "
+            "Ejecuta el pipeline para ver las métricas de portada."
+        )
+        return
+
+    ultimo = df_hist.iloc[-1]
+    anterior = df_hist.iloc[-2] if len(df_hist) >= 2 else ultimo
+    precio_actual = float(ultimo["precio_frec_media"])
+    cambio_abs = precio_actual - float(anterior["precio_frec_media"])
+    cambio_pct = (cambio_abs / float(anterior["precio_frec_media"])) * 100.0 if anterior["precio_frec_media"] else 0.0
+    fecha_actual = ultimo["fecha"].strftime("%b %Y")
+
+    if not df_pron.empty:
+        pron_1m = float(df_pron.iloc[0]["pronostico"])
+        li_1m = float(df_pron.iloc[0]["limite_inferior"])
+        ls_1m = float(df_pron.iloc[0]["limite_superior"])
+        fecha_1m = df_pron.iloc[0]["fecha"].strftime("%b %Y")
+        texto_pron = f"${pron_1m:.2f} MXN/kg"
+        detalle_pron = f"{fecha_1m} · rango 95%: ${li_1m:.2f} a ${ls_1m:.2f} MXN/kg"
+    else:
+        texto_pron = "Sin exportar"
+        detalle_pron = "Ejecuta src/exportar_pronostico.py"
+
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        tarjeta_kpi(
+            "Precio actual (Colima)",
+            f"${precio_actual:.2f} MXN/kg",
+            f"Último mes observado: {fecha_actual}",
+        )
+    with col2:
+        signo = "+" if cambio_abs > 0 else ""
+        tarjeta_kpi(
+            "Cambio vs. mes anterior",
+            f"{signo}${cambio_abs:.2f} MXN/kg",
+            f"{signo}{cambio_pct:.1f}% frente a {anterior['fecha'].strftime('%b %Y')}",
+        )
+    with col3:
+        tarjeta_kpi(
+            "Pronóstico a 1 mes",
+            texto_pron,
+            detalle_pron,
+        )
+
+    st.subheader("Qué conviene vigilar hoy")
+    if not df_pron.empty:
+        li_fin = float(df_pron.iloc[-1]["limite_inferior"])
+        ls_fin = float(df_pron.iloc[-1]["limite_superior"])
+        st.success(
+            f"Conviene usar el rango central de **${df_pron['pronostico'].min():.2f} a "
+            f"${df_pron['pronostico'].max():.2f} MXN/kg** como referencia de presupuesto para los próximos "
+            f"6 meses, pero vigilar los repuntes históricos de **febrero–abril** y **agosto–septiembre** "
+            f"y comparar siempre contra el precio por estado de origen (el rango orientativo al 95% llega "
+            f"de ${li_fin:.2f} a ${ls_fin:.2f} MXN/kg en abril 2027)."
+        )
+    else:
+        st.warning("No se encontró el archivo de pronóstico para generar la recomendación.")
+
+    fig = grafica_precio_y_pronostico(df_hist, df_pron)
+    st.plotly_chart(fig, use_container_width=True)
+    nota_que_significa(
+        "La línea verde muestra el precio mensual real del limón de Colima en centrales de abasto "
+        "(SNIIM) y la línea naranja proyecta los próximos 6 meses con su banda de incertidumbre del 95%."
+    )
+
+
+render()

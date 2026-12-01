@@ -1,0 +1,5 @@
+modelo,MAE,RMSE,MAPE,ganador
+"ARIMA(2, 0, 0)",2.066,2.083,9.849,True
+SES,4.709,4.743,22.593,False
+Holt,5.68,5.767,27.288,False
+Holt-Winters multiplicativo,9.735,10.65,46.949,False
