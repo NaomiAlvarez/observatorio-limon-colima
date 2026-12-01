@@ -25,19 +25,19 @@
       "id": "cobertura_pruebas",
       "criterio": "Cobertura de pruebas unitarias",
       "umbral": ">= 60% en src/",
-      "valor_medido": "Pendiente de medicion con pytest-cov en CI",
-      "estado": "pendiente",
-      "evidencia": "tests/test_tablero.py",
-      "observacion": "Suite unitaria pasando localmente con pytest; falta reporte formal de cobertura con pytest-cov."
+      "valor_medido": "61.51% en src/ (40 pruebas pasando con pytest-cov)",
+      "estado": "cumple",
+      "evidencia": ".github/workflows/ci.yml",
+      "observacion": "Verificado con pytest --cov=src --cov-fail-under=60 sobre pruebas unitarias y AppTest."
     },
     {
       "id": "cero_secretos",
       "criterio": "Cero secretos expuestos",
       "umbral": "0 secretos detectados",
-      "valor_medido": "Pendiente de verificacion automatizada (gitleaks)",
-      "estado": "pendiente",
-      "evidencia": "docs/etica-datos.md",
-      "observacion": "Sin llaves de API ni credenciales en el tablero; falta corrida automatizada de gitleaks en CI."
+      "valor_medido": "0 secretos (gitleaks en verde en GitHub Actions)",
+      "estado": "cumple",
+      "evidencia": ".github/workflows/ci.yml",
+      "observacion": "Job 'Escaneo de secretos (gitleaks)' aprobado en GitHub Actions sobre historial completo."
     },
     {
       "id": "cero_criticos",
