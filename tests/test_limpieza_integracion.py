@@ -1,7 +1,6 @@
 """Pruebas unitarias sustantivas para limpieza, integracion y lectura del tablero."""
-import sys
 import unittest
-from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -21,11 +20,7 @@ from src.limpieza import (
     normalizar,
     tratar_atipicos,
 )
-
-RAIZ = Path(__file__).resolve().parent.parent
-if str(RAIZ / "tablero") not in sys.path:
-    sys.path.insert(0, str(RAIZ / "tablero"))
-import datos as tablero_datos  # noqa: E402
+from tablero import datos as tablero_datos
 
 
 class IntegracionLimpiezaTests(unittest.TestCase):
