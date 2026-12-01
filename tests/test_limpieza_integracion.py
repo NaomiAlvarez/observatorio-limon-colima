@@ -1,7 +1,6 @@
 """Pruebas unitarias sustantivas para limpieza, integracion y lectura del tablero."""
-import sys
 import unittest
-from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -21,11 +20,7 @@ from src.limpieza import (
     normalizar,
     tratar_atipicos,
 )
-
-RAIZ = Path(__file__).resolve().parent.parent
-if str(RAIZ / "tablero") not in sys.path:
-    sys.path.insert(0, str(RAIZ / "tablero"))
-import datos as tablero_datos  # noqa: E402
+from tablero import datos as tablero_datos
 
 
 class IntegracionLimpiezaTests(unittest.TestCase):
@@ -121,14 +116,14 @@ class IntegracionLimpiezaTests(unittest.TestCase):
             self.assertIn(col, d_df.columns)
 
     def test_tablero_datos_lectura_real(self):
-        oro = tablero_datos.cargar_serie_oro(RAIZ)
-        pron = tablero_datos.cargar_pronostico_colima(RAIZ)
-        comp = tablero_datos.calcular_completitud_oro(RAIZ)
-        capt = tablero_datos.obtener_ultimas_capturas(RAIZ)
-        self.assertEqual(len(oro), 137)
+        serie = tablero_datos.cargar_serie_colima()
+        pron = tablero_datos.cargar_pronostico_colima()
+        global_pct, _ = tablero_datos.cargar_completitud_oro()
+        bit = tablero_datos.cargar_bitacoras_captura()
+        self.assertEqual(len(serie), 33)
         self.assertEqual(len(pron), 6)
-        self.assertGreaterEqual(comp["completitud_pct"].mean(), 95.0)
-        self.assertEqual(len(capt), 3)
+        self.assertGreaterEqual(global_pct, 95.0)
+        self.assertGreaterEqual(len(bit["fuente"].unique()), 3)
 
 
 if __name__ == "__main__":
