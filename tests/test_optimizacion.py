@@ -1,5 +1,4 @@
 import unittest
-from pathlib import Path
 import numpy as np
 import pandas as pd
 
@@ -8,7 +7,6 @@ from src.geoespacial import (
     haversine_km_vectorizado,
     enriquecer_mercados_geoespacial,
 )
-from src.integracion import CULTIVOS_LIMON, limpiar_texto
 
 
 class OptimizacionRendimientoTests(unittest.TestCase):

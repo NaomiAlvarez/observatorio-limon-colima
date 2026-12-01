@@ -14,7 +14,6 @@ Uso:
 import argparse
 import csv
 import hashlib
-import json
 import sys
 import time
 from datetime import datetime, timezone
@@ -99,7 +98,7 @@ def capturar_clima(desde="2023-11-01", hasta="2026-11-10", forzar=False):
 
             sha256 = calcular_sha256_bytes(contenido_bytes)
             ruta_archivo.write_bytes(contenido_bytes)
-            sidecar = escribir_metadato(ruta_archivo, RAIZ / "data" / "bronce")
+            escribir_metadato(ruta_archivo, RAIZ / "data" / "bronce")
 
             registrar_bitacora({
                 "fecha_captura_utc": fecha_captura,

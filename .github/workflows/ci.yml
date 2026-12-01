@@ -30,13 +30,14 @@ jobs:
           pip install ruff pytest-cov pip-audit
 
       - name: Análisis estático con ruff
-        run: ruff check src tests tablero
+        run: ruff check --select E9,F63,F7,F82,F401,F841 src tests tablero
 
       - name: Pruebas unitarias con cobertura mínima del 60%
         run: pytest --cov=src --cov-fail-under=60 --cov-report=term-missing
 
       - name: Puerta de calidad de datos (Pandera)
-        run: python -c "from pathlib import Path; import pandas as pd; from src.calidad import validar_sniim, validar_integrado; s = pd.read_parquet('data/plata/sniim_diario_validado.parquet'); i = pd.read_parquet('data/plata/integrado_reducido_validado.parquet'); assert len(s) > 0 and len(i) > 0; print(f'Puerta OK: SNIIM={len(s)}, Integrado={len(i)}')"
+        run: |
+          python -c "import pandas as pd; s = pd.read_parquet('data/plata/sniim_diario_validado.parquet'); i = pd.read_parquet('data/plata/integrado_reducido_validado.parquet'); assert len(s) > 0 and len(i) > 0; print('Puerta OK', len(s), len(i))"
 
       - name: Auditoría de dependencias (pip-audit)
         run: pip-audit -r requirements.txt

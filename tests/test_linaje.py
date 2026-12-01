@@ -5,7 +5,6 @@ import pandas as pd
 from src.oro import (
     construir_oro_mensual,
     construir_matriz_linaje,
-    rastrear_linaje_registro,
     verificar_conservacion_fechas_ingesta,
 )
 
