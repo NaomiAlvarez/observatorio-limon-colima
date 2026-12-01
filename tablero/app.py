@@ -11,8 +11,8 @@ RAIZ_REPO = Path(__file__).resolve().parent.parent
 if str(RAIZ_REPO) not in sys.path:
     sys.path.insert(0, str(RAIZ_REPO))
 
-from tablero.componentes.tarjetas import inyectar_estilos  # noqa: E402
-from tablero.datos import obtener_ultima_captura  # noqa: E402
+from tablero.componentes.tarjetas import inyectar_estilos
+from tablero.datos import obtener_ultima_captura
 
 st.set_page_config(
     page_title="Observatorio del Limón · Colima",

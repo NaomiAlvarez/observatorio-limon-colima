@@ -40,7 +40,7 @@ def render() -> None:
     if not df_pron.empty:
         primero = df_pron.iloc[0]
         ultimo = df_pron.iloc[-1]
-        conf = int(round(float(primero["nivel_confianza"]) * 100))
+        conf = round(float(primero["nivel_confianza"]) * 100)
         nota_que_significa(
             f"Para **{primero['fecha'].strftime('%B %Y')}**, con **{conf}% de confianza** el precio "
             f"estará entre **${primero['limite_inferior']:.2f} y ${primero['limite_superior']:.2f} MXN/kg** "

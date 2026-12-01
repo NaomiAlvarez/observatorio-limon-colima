@@ -25,13 +25,13 @@ PALETA_ESTADOS = {
 
 def _estilo_base(fig: go.Figure, titulo: str, eje_x: str, eje_y: str) -> go.Figure:
     fig.update_layout(
-        title=dict(text=titulo, font=dict(size=17, color="#1B2418")),
+        title={"text": titulo, "font": {"size": 17, "color": "#1B2418"}},
         xaxis_title=eje_x,
         yaxis_title=eje_y,
         template="plotly_white",
-        margin=dict(l=20, r=20, t=58, b=36),
-        legend=dict(orientation="h", yanchor="bottom", y=-0.28, xanchor="center", x=0.5),
-        font=dict(family="sans-serif", size=13, color="#1B2418"),
+        margin={"l": 20, "r": 20, "t": 58, "b": 36},
+        legend={"orientation": "h", "yanchor": "bottom", "y": -0.28, "xanchor": "center", "x": 0.5},
+        font={"family": "sans-serif", "size": 13, "color": "#1B2418"},
         hovermode="x unified",
     )
     return fig
@@ -49,8 +49,8 @@ def grafica_precio_y_pronostico(
             y=df_hist["precio_frec_media"],
             mode="lines+markers",
             name="Precio histórico Colima (MXN/kg)",
-            line=dict(color=COLOR_PRIMARIO, width=2.8),
-            marker=dict(size=6),
+            line={"color": COLOR_PRIMARIO, "width": 2.8},
+            marker={"size": 6},
             hovertemplate="%{x|%b %Y}: $%{y:.2f} MXN/kg<extra></extra>",
         )
     )
@@ -62,7 +62,7 @@ def grafica_precio_y_pronostico(
                 x=df_pron["fecha"],
                 y=df_pron["limite_superior"],
                 mode="lines",
-                line=dict(width=0),
+                line={"width": 0},
                 showlegend=False,
                 hoverinfo="skip",
             )
@@ -72,7 +72,7 @@ def grafica_precio_y_pronostico(
                 x=df_pron["fecha"],
                 y=df_pron["limite_inferior"],
                 mode="lines",
-                line=dict(width=0),
+                line={"width": 0},
                 fill="tonexty",
                 fillcolor=COLOR_BANDA,
                 name="Intervalo de predicción 95% (MXN/kg)",
@@ -85,8 +85,8 @@ def grafica_precio_y_pronostico(
                 y=df_pron["pronostico"],
                 mode="lines+markers",
                 name="Pronóstico ARIMA(2,0,0) (MXN/kg)",
-                line=dict(color=COLOR_ACENTO, width=2.8, dash="dash"),
-                marker=dict(size=7, symbol="diamond"),
+                line={"color": COLOR_ACENTO, "width": 2.8, "dash": "dash"},
+                marker={"size": 7, "symbol": "diamond"},
                 hovertemplate="%{x|%b %Y}: $%{y:.2f} MXN/kg<extra></extra>",
             )
         )
@@ -157,7 +157,7 @@ def grafica_pca_estados(
             "precipitacion_mm": "Precipitación (mm)",
         },
     )
-    fig.update_traces(marker=dict(size=9, opacity=0.82, line=dict(width=0.8, color="white")))
+    fig.update_traces(marker={"size": 9, "opacity": 0.82, "line": {"width": 0.8, "color": "white"}})
     fig.add_hline(y=0, line_dash="dot", line_color="#9CA3AF")
     fig.add_vline(x=0, line_dash="dot", line_color="#9CA3AF")
     fig.update_layout(hovermode="closest")
@@ -235,7 +235,7 @@ def grafica_linea_tiempo_capturas(df_bit: pd.DataFrame) -> go.Figure:
         color_discrete_map=colores_res,
         labels={"fecha_utc": "Fecha de captura (UTC)", "fuente": "Fuente", "resultado": "Resultado"},
     )
-    fig.update_traces(marker=dict(size=10, opacity=0.85))
+    fig.update_traces(marker={"size": 10, "opacity": 0.85})
     fig.update_layout(hovermode="closest")
     return _estilo_base(
         fig,

@@ -17,7 +17,7 @@ try:
     import streamlit as st
 
     cache_data = st.cache_data(show_spinner=False)
-except Exception:  # pragma: no cover - entorno sin streamlit instalado
+except ImportError:  # pragma: no cover - entorno sin streamlit instalado
     def cache_data(func):  # type: ignore[misc]
         return func
 
@@ -165,10 +165,10 @@ def cargar_conteo_puerta_calidad() -> dict[str, int]:
     sniim_cua = cargar_cuarentena_sniim()
     int_cua = cargar_cuarentena_integrado()
     return {
-        "sniim_validados": int(len(sniim_val)),
-        "sniim_cuarentena": int(len(sniim_cua)),
-        "integrado_validados": int(len(int_val)),
-        "integrado_cuarentena": int(len(int_cua)),
+        "sniim_validados": len(sniim_val),
+        "sniim_cuarentena": len(sniim_cua),
+        "integrado_validados": len(int_val),
+        "integrado_cuarentena": len(int_cua),
         "total_validados": int(len(sniim_val) + len(int_val)),
         "total_cuarentena": int(len(sniim_cua) + len(int_cua)),
     }
