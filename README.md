@@ -140,8 +140,37 @@ python src\metadatos.py
 La suite unitaria también es offline y se ejecuta con:
 
 ```powershell
-python -m unittest discover -s tests -v
+pytest -v
 ```
+
+## Tablero
+
+**URL pública:** `TABLERO_PUBLICO_URL = "PENDIENTE_DE_PUBLICACION"` *(actualizar con el enlace de Streamlit Community Cloud una vez desplegado)*
+
+El tablero público multipágina (`tablero/app.py`) cuenta con seis vistas: **Resumen**, **Precio y pronóstico**, **Mapa de perfiles (PCA)**, **Calidad de los datos**, **Sello TDL** y **Acerca de**. Lee únicamente los CSV y Parquet precalculados en `data/` y `evidencias/`.
+
+### Regenerar pronóstico y proyección PCA
+
+```powershell
+python src\exportar_pronostico.py
+```
+
+### Ejecución local
+
+```powershell
+pip install -r requirements.txt
+streamlit run tablero/app.py
+```
+
+### Publicación en Streamlit Community Cloud
+
+1. Subir la rama (`main` o `feat/tablero`) al repositorio en GitHub.
+2. Ingresar a [share.streamlit.io](https://share.streamlit.io) y hacer clic en **New app**.
+3. Seleccionar este repositorio, la rama correspondiente y configurar:
+   - **Main file path:** `tablero/app.py`
+   - **Python version:** `3.12` (en *Advanced settings*)
+4. Verificar que `requirements.txt` esté en la raíz del repositorio y hacer clic en **Deploy**.
+5. Al obtener la URL pública, reemplazar el valor de `TABLERO_PUBLICO_URL` arriba.
 
 ## Pipeline de la E1
 
