@@ -1,0 +1,61 @@
+{
+  "fecha_actualizacion": "2026-11-30",
+  "sello_obtenido": false,
+  "nota": "El sello TDL solo se marca como obtenido cuando los seis criterios tienen estado 'cumple' con evidencia verificada.",
+  "criterios": [
+    {
+      "id": "disponibilidad_14d",
+      "criterio": "Disponibilidad de captura en 14 dias",
+      "umbral": ">= 95% en ventana diaria de 14 dias",
+      "valor_medido": "100% aritmetico (12 eventos en 2 dias unicos; captura semanal previa)",
+      "estado": "pendiente",
+      "evidencia": "data/bronce/sniim/_bitacora.csv",
+      "observacion": "Muestra insuficiente: se requieren 14 dias consecutivos de captura diaria para validar disponibilidad."
+    },
+    {
+      "id": "completitud_oro",
+      "criterio": "Completitud de la Capa Oro",
+      "umbral": ">= 95%",
+      "valor_medido": "98.56% (16,856 / 17,102 celdas no nulas)",
+      "estado": "cumple",
+      "evidencia": "data/oro/oro_serie_mensual_observatorio.parquet",
+      "observacion": "Linaje 100.00%, serie mensual 98.93% (nulos solo en rezagos iniciales), geoespacial 96.05% (rezago SIAP 2026)."
+    },
+    {
+      "id": "cobertura_pruebas",
+      "criterio": "Cobertura de pruebas unitarias",
+      "umbral": ">= 60% en src/",
+      "valor_medido": "Pendiente de medicion con pytest-cov en CI",
+      "estado": "pendiente",
+      "evidencia": "tests/test_tablero.py",
+      "observacion": "Suite unitaria pasando localmente con pytest; falta reporte formal de cobertura con pytest-cov."
+    },
+    {
+      "id": "cero_secretos",
+      "criterio": "Cero secretos expuestos",
+      "umbral": "0 secretos detectados",
+      "valor_medido": "Pendiente de verificacion automatizada (gitleaks)",
+      "estado": "pendiente",
+      "evidencia": "docs/etica-datos.md",
+      "observacion": "Sin llaves de API ni credenciales en el tablero; falta corrida automatizada de gitleaks en CI."
+    },
+    {
+      "id": "cero_criticos",
+      "criterio": "Cero hallazgos criticos abiertos",
+      "umbral": "0 hallazgos criticos abiertos",
+      "valor_medido": "0 abiertos (18 defectos registrados y cerrados en bitacoras PSP)",
+      "estado": "cumple",
+      "evidencia": "calidad/defectos-naomi.csv",
+      "observacion": "Todos los defectos registrados por Naomi (10) y Gonzalo (8) fueron corregidos y documentados."
+    },
+    {
+      "id": "reproducibilidad",
+      "criterio": "Reproducibilidad de extremo a extremo",
+      "umbral": "Clonar, instalar y reproducir pipeline y pronostico",
+      "valor_medido": "Pipeline Bronce->Plata->Oro, exportar_pronostico.py y requirements.txt",
+      "estado": "cumple",
+      "evidencia": "README.md",
+      "observacion": "El pronostico y las proyecciones se regeneran con python src/exportar_pronostico.py sin pasos manuales."
+    }
+  ]
+}
