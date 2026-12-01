@@ -55,4 +55,4 @@ Unir registros PSP (`calidad/*.csv`), Puerta 3 (`puerta3_supuestos.md`), SHA-256
 
 ## Uso de IA generativa
 - **Naomi:** Claude, para la revisión de los temas del proyecto contra los requisitos del PDF; ChatGPT, para redactar prompts; Gemini, para realizar los temas del proyecto (desarrollo del análisis y la documentación). Los resultados fueron ejecutados y revisados por mí.
-- **Gonzalo:** pendiente de confirmación.
+- **Gonzalo:** Copilot, para el apoyo en la creación, edición y corrección de código dentro del proyecto. Gemini, para la revisión, comprehensión e identificación de actividades y pruebas a realizar a través de los PDF así como también para consultas y dudas sobre los temas.
