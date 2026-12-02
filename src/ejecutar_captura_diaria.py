@@ -19,11 +19,12 @@ def registrar_ejecucion(
     resultado: str,
     duracion_seg: float,
     mensaje_error: str = "",
-    ruta_bitacora: Path = BITACORA,
+    ruta_bitacora: Path | None = None,
     fecha_utc: str | None = None,
 ) -> None:
-    ruta_bitacora.parent.mkdir(parents=True, exist_ok=True)
-    nueva = not ruta_bitacora.exists() or ruta_bitacora.stat().st_size == 0
+    ruta = ruta_bitacora or BITACORA
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    nueva = not ruta.exists() or ruta.stat().st_size == 0
     fila = {
         "fecha_utc": fecha_utc or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "fuente": fuente,
@@ -31,7 +32,7 @@ def registrar_ejecucion(
         "duracion_seg": round(float(duracion_seg), 2),
         "mensaje_error": mensaje_error.replace("\n", " ").strip()[:300],
     }
-    with ruta_bitacora.open("a", encoding="utf-8", newline="") as f:
+    with ruta.open("a", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=ENCABEZADO)
         if nueva:
             writer.writeheader()

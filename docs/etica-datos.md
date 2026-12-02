@@ -49,18 +49,35 @@ La política aplicada fue de capturas limitadas y voluntariamente espaciadas par
 | Representatividad geográfica aproximada | Una coordenada municipal puede no representar todas las huertas del estado; una central puede no representar rutas reales. | Se usa Haversine como distancia simplificada y se describe como geodésica, no como distancia recorrida ni costo real de transporte. |
 | Sesgo temporal de captura | Los documentos descargados pueden solaparse entre rangos. | Los duplicados se marcan y excluyen de agregaciones; el registro original se conserva en Bronce y Plata. |
 
-## 5. Privacidad y protección de datos
+## 5. Privacidad, protección de datos y auditoría PII
 
-Las fuentes contienen datos agregados de mercados y producción; no incluyen nombres de productores ni datos personales de compradores. Los archivos no contienen claves API ni credenciales. Las coordenadas corresponden a municipios o centrales públicas.
+**Declaración expresa de PII:** tras inspeccionar todas las columnas de las tres tablas publicadas en Capa Oro (`oro_serie_mensual_observatorio`: 55 columnas, `oro_mercados_geoespacial`: 24 columnas, `oro_linaje_matriz`: 9 columnas) y las tablas de cuarentena (`sniim_diario.csv`, `integrado_reducido.csv`), **no se identificaron datos personales identificables (PII)** en el conjunto de datos revisado.
 
-Medidas implementadas:
+- **¿El dataset contiene PII?** **No.** Contiene únicamente estadísticas agregadas de precios mayoristas, producción agrícola municipal/estatal, variables meteorológicas, coordenadas públicas representativas y hashes técnicos de archivos.
+- **¿Qué campos podrían identificar directa o indirectamente a una persona?** Ninguno de los campos inspeccionados permite identificar a productores, transportistas ni compradores individuales; los campos más granulares son `origen_municipio` (municipio agrícola) y `destino_mercado` (central de abasto pública).
+- **¿Se excluyeron campos sensibles o se aplicó anonimización?** No se requirió anonimización ni seudonimización porque las fuentes de origen (SNIIM, SIAP, Open-Meteo) no proveen datos personales; por rigor ético no se afirma que los datos estén "anonimizados", sino que **carecen de PII desde su origen**.
+- **Riesgos residuales de privacidad:** (1) que en un cambio futuro de esquema alguna fuente agregue observaciones textuales con nombres propios — mitigado mediante validación estricta de esquema en Pandera (`src/calidad.py`) que solo retiene columnas declaradas; (2) uso indebido de coordenadas representativas como si fueran ubicaciones de predios privados — mitigado documentando explícitamente en `docs/E3/datasheet.md` que son centroides municipales o centrales públicas.
 
-- No se solicita, almacena ni publica información personal.
-- Se excluyen datos personales potenciales de las tablas analíticas.
-- Los scripts no contienen credenciales; el acceso a Open-Meteo usa únicamente el endpoint público.
-- Las bitácoras conservan URL, fecha, tamaño y hash, sin datos personales.
-- Los resultados se publican a nivel agregado.
-- Los registros inválidos se conservan en cuarentena con identificadores derivados del contenido, no con datos personales.
+### Auditoría de campos inspeccionados
+
+| Grupo de campos inspeccionados | Tabla(s) | ¿Contiene PII? | Justificación |
+|---|---|---|---|
+| `anio_mes`, `anio`, `mes`, `trimestre`, `semestre` | Oro mensual, Oro geo | No | Variables temporales agregadas |
+| `estado`, `origen_estado`, `destino_estado`, `region`, `pais` | Oro mensual, Oro geo | No | Divisiones político-administrativas públicas |
+| `origen_municipio`, `destino_mercado`, `destino_ciudad`, `*_lat`, `*_lon` | Oro geo | No | Cabeceras municipales y centrales de abasto públicas |
+| `precio_*`, `spread_*`, `produccion_ton`, `valor_produccion`, `n_cotizaciones` | Oro mensual, Oro geo | No | Estadísticos agregados de mercado y producción |
+| `temp_*`, `precipitacion_mm` | Oro mensual | No | Registros meteorológicos satelitales/reánalisis (Open-Meteo) |
+| `registro_id_oro`, `linaje_id`, `sha256_*`, `archivo_*`, `fecha_ingesta_*` | Oro mensual, Oro geo, Linaje | No | Metadatos técnicos e identificadores SHA-256 de archivos |
+
+Medidas técnicas adicionales vigentes:
+
+- Los scripts no contienen credenciales ni llaves de API; el escaneo automático **`gitleaks`** en `.github/workflows/ci.yml` aprobó con **0 secretos expuestos** (corrida #12 en `main`).
+- Los registros inválidos se conservan en cuarentena con identificadores derivados del contenido, sin datos personales.
+
+## Uso de IA generativa (herramienta y para qué)
+
+- **Naomi Alvarez:** apoyó la redacción de la tabla de auditoría PII con **Claude**, **ChatGPT** y **Gemini**; cada grupo de columnas fue verificado directamente contra los archivos Parquet reales de `data/oro/` el 2 de diciembre de 2026.
+- **Gonzalo Fletes:** redacción original E2 y revisión con Copilot y Gemini.
 
 ## 6. Uso responsable y límites
 
