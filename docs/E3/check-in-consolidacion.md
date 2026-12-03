@@ -10,7 +10,7 @@
 
 - **Repositorio GitHub:** <https://github.com/NaomiAlvarez/observatorio-limon-colima>
 - **Rama principal:** `main`
-- **Commit verificado en GitHub Actions en verde:** [`2dd9395`](https://github.com/NaomiAlvarez/observatorio-limon-colima/commit/2dd9395) *(consolidación documental y saneamiento final en el commit de hoy en `main`)*
+- **Commit de consolidación en `main`:** [`ddbe595`](https://github.com/NaomiAlvarez/observatorio-limon-colima/commit/ddbe595a4069d36b0a0be0d666584ed3a7ddf500) *(verificado en verde en GitHub Actions #13)*
 - **Cambios integrados:** tablero público multipágina de 6 vistas (`tablero/`), exportación reproducible de pronóstico ARIMA(2,0,0) y proyección PCA (`src/exportar_pronostico.py`), captura diaria con bitácora (`.github/workflows/captura.yml`), CI/seguridad en verde (`.github/workflows/ci.yml`), cobertura de pruebas al **61.51 %** en `src/` (40 pruebas), saneamiento de `.gitignore`, Plan B técnico, defensa de caso de negocio y diccionario de datos completo.
 - **Referencias directas:**
   - Ficha técnica y diccionario: [`docs/E3/datasheet.md`](datasheet.md) · [`docs/E3/diccionario-datos.md`](diccionario-datos.md)
@@ -39,9 +39,10 @@ Medición empírica sobre 5 corridas independientes por fase (`evidencias/E3/tab
 
 ## 3. Evidencia de ejecución exitosa
 
-- **GitHub Actions en verde (`main`):** corrida **#12** del workflow `Integración Continua y Seguridad (CI)` — estado **`success`** el 1 de diciembre de 2026 (`22:21 UTC`):
-  - Enlace: <https://github.com/NaomiAlvarez/observatorio-limon-colima/actions/runs/46758933412>
-  - Pasos aprobados: `ruff`, `pytest --cov=src --cov-fail-under=60` (**61.51 %**), Puerta de Calidad Pandera, `pip-audit` y `gitleaks` (**0 secretos**).
+- **GitHub Actions en verde (`main`):** corrida **#13** del workflow `Integración Continua y Seguridad (CI)` — estado **`success`** el 2 de diciembre de 2026 (`23:31 UTC`, commit `ddbe595`):
+  - Enlace: <https://github.com/NaomiAlvarez/observatorio-limon-colima/actions/runs/46995461901>
+  - Pasos aprobados: `ruff`, `pytest --cov=src --cov-fail-under=60` (**61.51 %**, 40 pruebas incluyendo 6 `AppTest`), Puerta de Calidad Pandera, `pip-audit` y `gitleaks` (**0 secretos**).
+  - *Incidencia detectada y saneada:* la corrida #11 de `Captura diaria de datos` (`2026-12-02 10:32 UTC`) falló en el paso de captura y omitió guardar `calidad/bitacora_ejecuciones.csv`; se agregó `if: ${{ !cancelled() }}` al paso de guardado en `.github/workflows/captura.yml` para persistir siempre los registros de bitácora (incluyendo fallos) para MTBF/MTTR.
 - **Ejecución local completa del pipeline (`2 de diciembre de 2026`):**
   - Comando: `python src/pipeline.py` → **`returncode=0` en `15.83 s`**.
   - Etapas completadas: lectura de Bronce (incluyendo lote SNIIM del `2026-12-01`) → limpieza Plata → Puerta Pandera (`3,706/3,707` SNIIM válidos + `1` en cuarentena; `137/137` integrado válido) → actualización de Capa Oro (`137×55` mensual, `174×24` geoespacial, `613` vínculos de linaje) → auditoría de fechas de ingesta (`274` auditadas, **0 discrepancias**).

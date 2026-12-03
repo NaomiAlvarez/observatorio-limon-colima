@@ -29,9 +29,11 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Ejecutar captura diaria y registrar bitácora de ejecuciones
+        id: captura
         run: python src/ejecutar_captura_diaria.py
 
       - name: Guardar datos nuevos y bitácora con rebase seguro
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
