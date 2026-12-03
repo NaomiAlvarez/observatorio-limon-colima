@@ -5,7 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from tablero.componentes.graficas import grafica_precio_y_pronostico
-from tablero.componentes.tarjetas import nota_que_significa, tarjeta_kpi
+from tablero.componentes.tarjetas import hero_portada, nota_que_significa, tarjeta_kpi
 from tablero.datos import (
     cargar_pronostico_colima,
     cargar_serie_colima,
@@ -14,14 +14,15 @@ from tablero.datos import (
 
 
 def render() -> None:
-    st.title("Observatorio del precio del limón en Colima")
-    st.caption(
-        "Pregunta central: ¿qué esperar del precio al mayoreo del limón mexicano de Colima, "
-        "en qué se diferencia de otros estados productores y qué tan confiables son los datos?"
-    )
-
     ultima_captura = obtener_ultima_captura()
-    st.info(f"Última captura registrada en bitácoras públicas: **{ultima_captura}**")
+    hero_portada(
+        kicker=f"TRUSTED DATA LAB · Última captura: {ultima_captura}",
+        titulo="Observatorio del precio del limón en Colima",
+        subtitulo=(
+            "¿Qué esperar del precio al mayoreo del limón mexicano de Colima, en qué se diferencia "
+            "de otros estados productores y qué tan confiables son los datos?"
+        ),
+    )
 
     df_hist = cargar_serie_colima()
     df_pron = cargar_pronostico_colima()
