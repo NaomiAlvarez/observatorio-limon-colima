@@ -342,49 +342,89 @@ def grafica_comparador_estados(
 
 
 def grafica_motivos_cuarentena(df_cua: pd.DataFrame) -> go.Figure:
-    """Treemap jerarquico de motivos de cuarentena (reemplaza grafica de pastel)."""
-    conteo = (
-        df_cua["motivo"]
-        .fillna("Sin motivo especificado")
-        .value_counts()
-        .reset_index()
+    """Diagrama de Sankey: Puerta de Calidad -> Fuente -> Motivo de cuarentena."""
+    tmp = df_cua.copy()
+    tmp["fuente_limpia"] = tmp["fuente"].fillna("otra").map(
+        lambda f: "SNIIM diario" if "sniim" in str(f).lower() else "Integrado histórico"
     )
-    conteo.columns = ["motivo", "registros"]
-    conteo["categoria"] = conteo["motivo"].map(
-        lambda m: "Clima faltante (corridas históricas integradas)"
+    tmp["motivo_limpio"] = tmp["motivo"].fillna("Sin motivo").map(
+        lambda m: "Clima faltante (histórico)"
         if "clima" in str(m).lower()
-        else ("Orden lógico de precios (SNIIM)" if "orden_precios" in str(m).lower() else str(m)[:48])
+        else ("Orden lógico de precios" if "orden_precios" in str(m).lower() else str(m)[:40])
     )
-    agrupado = conteo.groupby("categoria", as_index=False)["registros"].sum()
-    total = int(agrupado["registros"].sum())
 
-    labels = [f"Cuarentena total ({total})", *agrupado["categoria"].tolist()]
-    parents = ["", *[f"Cuarentena total ({total})"] * len(agrupado)]
-    values = [total, *agrupado["registros"].tolist()]
-    colores = ["#F4F7F1", "#D97706", "#2F6B1A", "#475569", "#64748B"][: len(labels)]
+    por_fuente = tmp.groupby("fuente_limpia", as_index=False).size()
+    por_par = tmp.groupby(["fuente_limpia", "motivo_limpio"], as_index=False).size()
+    total = int(len(tmp))
+
+    fuentes = por_fuente["fuente_limpia"].tolist()
+    motivos = por_par["motivo_limpio"].unique().tolist()
+
+    nodos = [f"Puerta Pandera ({total} en cuarentena)", *fuentes, *motivos]
+    idx = {nombre: i for i, nombre in enumerate(nodos)}
+
+    colores_nodos = ["#1B3B14"]
+    for f in fuentes:
+        colores_nodos.append("#D97706" if "Integrado" in f else "#2F6B1A")
+    for m in motivos:
+        colores_nodos.append("#F59E0B" if "Clima" in m else "#4F8F28")
+
+    sources: list[int] = []
+    targets: list[int] = []
+    values: list[int] = []
+    link_colors: list[str] = []
+
+    for _, row in por_fuente.iterrows():
+        f = row["fuente_limpia"]
+        sources.append(0)
+        targets.append(idx[f])
+        values.append(int(row["size"]))
+        link_colors.append(
+            "rgba(217, 119, 6, 0.28)" if "Integrado" in f else "rgba(47, 107, 26, 0.32)"
+        )
+
+    for _, row in por_par.iterrows():
+        f = row["fuente_limpia"]
+        m = row["motivo_limpio"]
+        sources.append(idx[f])
+        targets.append(idx[m])
+        values.append(int(row["size"]))
+        link_colors.append(
+            "rgba(245, 158, 11, 0.26)" if "Clima" in m else "rgba(79, 143, 40, 0.34)"
+        )
 
     fig = go.Figure(
-        go.Treemap(
-            labels=labels,
-            parents=parents,
-            values=values,
-            branchvalues="total",
-            marker={"colors": colores, "line": {"width": 2, "color": "#FFFFFF"}},
-            textinfo="label+value+percent root",
-            textfont={"size": 14, "family": "Inter, sans-serif"},
-            hovertemplate="<b>%{label}</b><br>Registros: %{value} (%{percentRoot:.1%})<extra></extra>",
-        )
+        data=[
+            go.Sankey(
+                arrangement="snap",
+                node={
+                    "pad": 22,
+                    "thickness": 22,
+                    "line": {"color": "#FFFFFF", "width": 1.5},
+                    "label": nodos,
+                    "color": colores_nodos,
+                },
+                link={
+                    "source": sources,
+                    "target": targets,
+                    "value": values,
+                    "color": link_colors,
+                    "hovertemplate": "%{source.label} → %{target.label}: <b>%{value} registros</b><extra></extra>",
+                },
+            )
+        ]
     )
     fig.update_layout(
         title={
-            "text": "<b>Mapa proporcional de motivos de cuarentena (Puerta Pandera)</b>",
+            "text": "<b>Flujo de aislamiento en cuarentena: Puerta Pandera → Fuente → Motivo</b>",
             "font": {"size": 15, "color": "#162213"},
             "x": 0.0,
             "xanchor": "left",
         },
-        margin={"l": 10, "r": 10, "t": 48, "b": 12},
-        height=340,
-        font={"family": "Inter, sans-serif", "size": 13},
+        font={"family": "Inter, sans-serif", "size": 13, "color": "#162213"},
+        height=310,
+        margin={"l": 16, "r": 16, "t": 54, "b": 18},
+        paper_bgcolor="#FFFFFF",
     )
     return fig
 
