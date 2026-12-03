@@ -12,7 +12,8 @@ mediante una arquitectura de capas **Bronce → Plata → Oro**.
 | E1 | Limpieza y preprocesamiento, integración, Puerta de Calidad y capa Plata | `e1` | Entregada |
 | E2 | Fuente especializada (geoespacial/clima), Capa Oro y Linaje Bronce-Plata-Oro | `e2` | Fase técnica completada |
 | E3 | Optimización, dataset limpio, licencia, análisis estadístico (Puerta 3) y relatoría | `e3` | Entregada (actualizar tag `e3` al commit final) |
-| TDL / Demo | Tablero Streamlit, CI/seguridad, captura diaria, SQA/ISO/PSP, Sello TDL y Demo Day | `feat/sello-tdl-demo` | En preparación (6/10 criterios TDL cumplidos; 3 pendientes de CI/despliegue; 1 por muestra diaria) |
+| TDL / Demo | Tablero Streamlit (6 vistas), CI en verde (61.5% cov), captura diaria y Demo Day | `main` | Completado (5/6 criterios TDL; falta URL Cloud) |
+| E4 | Reporte técnico final, relatoría final E0–E4 y ficha oficial E4 | `e4` | Documentación lista (faltan URL Cloud, video 2 min, reflexión de Gonzalo y tag `e4`) |
 
 Documentación de E2:
 
@@ -35,7 +36,8 @@ Documentación de Calidad, Sello TDL y Demo Day:
 - [Plan SQA (IEEE 730)](docs/calidad/plan-sqa.md) · [Requerimientos verificables](docs/calidad/requerimientos.md)
 - [Evaluación ISO/IEC 25010 y 25012](docs/calidad/iso-25010-25012.md)
 - [Autoevaluación MoProSoft/CMMI, PSP y DataOps](docs/calidad/procesos-psp.md)
-- [Demo Day: Reporte cliente](docs/demo/reporte-inteligencia-cliente.md) · [Guion 7 min](docs/demo/guion-pitch-7min.md) · [Modelo de negocio](docs/demo/modelo-negocio.md) · [Plan B](docs/demo/plan-b-demo.md)
+- [Demo Day: Reporte cliente](docs/demo/reporte-inteligencia-cliente.md) · [Guion 7 min](docs/demo/guion-pitch-7min.md) · [Modelo de negocio](docs/demo/modelo-negocio.md) · [Plan B](docs/demo/plan-b-demo.md) · [Defensa técnica](docs/demo/defensa-caso-negocio.md)
+- [Entrega E4: Ficha oficial](docs/E4/ENTREGA.md) · [Reporte técnico final](docs/E4/reporte-tecnico-final.md) · [Relatoría final E0–E4](docs/relatoria-final.md)
 
 Avance de la E1:
 
