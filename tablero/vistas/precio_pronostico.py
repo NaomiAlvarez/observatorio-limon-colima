@@ -1,4 +1,4 @@
-"""Vista 2: Precio historico, pronostico ARIMA y estacionalidad."""
+"""Vista 2: Precio historico, pronostico ARIMA, simulador interactivo y estacionalidad."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from tablero.componentes.graficas import (
     grafica_estacionalidad_mensual,
     grafica_precio_y_pronostico,
 )
-from tablero.componentes.tarjetas import nota_que_significa
+from tablero.componentes.tarjetas import nota_que_significa, tarjeta_kpi
 from tablero.datos import (
     cargar_metricas_modelos,
     cargar_pronostico_colima,
@@ -33,22 +33,70 @@ def render() -> None:
             "No se encontró `data/pronostico/pronostico_colima.csv`. "
             "Ejecuta `python src/exportar_pronostico.py` para generarlo."
         )
+        df_pron_vis = df_pron
+        mostrar_banda = True
+    else:
+        col_ctrl1, col_ctrl2 = st.columns([2, 1])
+        with col_ctrl1:
+            horizonte = st.slider(
+                "Horizonte de pronóstico a visualizar (meses)",
+                min_value=1,
+                max_value=len(df_pron),
+                value=len(df_pron),
+            )
+        with col_ctrl2:
+            mostrar_banda = st.toggle("Mostrar banda de incertidumbre 95%", value=True)
+        df_pron_vis = df_pron.head(horizonte).copy()
 
-    fig_pron = grafica_precio_y_pronostico(df_hist, df_pron)
+    fig_pron = grafica_precio_y_pronostico(df_hist, df_pron_vis, mostrar_banda=mostrar_banda)
     st.plotly_chart(fig_pron, use_container_width=True)
 
-    if not df_pron.empty:
-        primero = df_pron.iloc[0]
-        ultimo = df_pron.iloc[-1]
+    if not df_pron_vis.empty:
+        primero = df_pron_vis.iloc[0]
+        ultimo = df_pron_vis.iloc[-1]
         conf = round(float(primero["nivel_confianza"]) * 100)
         nota_que_significa(
             f"Para **{primero['fecha'].strftime('%B %Y')}**, con **{conf}% de confianza** el precio "
             f"estará entre **${primero['limite_inferior']:.2f} y ${primero['limite_superior']:.2f} MXN/kg** "
-            f"(valor central: **${primero['pronostico']:.2f} MXN/kg**). Hacia el sexto mes "
-            f"(**{ultimo['fecha'].strftime('%B %Y')}**), el intervalo orientativo al {conf}% se amplía "
-            f"de **${ultimo['limite_inferior']:.2f} a ${ultimo['limite_superior']:.2f} MXN/kg** porque "
-            f"la incertidumbre crece al alejarse en el tiempo."
+            f"(valor central: **${primero['pronostico']:.2f} MXN/kg**). Al horizonte seleccionado "
+            f"(**{ultimo['fecha'].strftime('%B %Y')}**), el intervalo orientativo al {conf}% abarca "
+            f"de **${ultimo['limite_inferior']:.2f} a ${ultimo['limite_superior']:.2f} MXN/kg**."
         )
+
+        st.subheader("Simulador interactivo de presupuesto para productor / empacadora")
+        col_sim1, col_sim2 = st.columns(2)
+        with col_sim1:
+            volumen_kg = st.number_input(
+                "Volumen mensual a comercializar (kg)",
+                min_value=100,
+                max_value=500000,
+                value=5000,
+                step=500,
+            )
+        with col_sim2:
+            meses_opc = df_pron["fecha"].dt.strftime("%Y-%m").tolist()
+            mes_sel = st.selectbox("Mes proyectado a simular", options=meses_opc, index=0)
+
+        fila_sim = df_pron[df_pron["fecha"].dt.strftime("%Y-%m") == mes_sel].iloc[0]
+        s1, s2, s3 = st.columns(3)
+        with s1:
+            tarjeta_kpi(
+                "Escenario conservador (límite inf. 95%)",
+                f"${volumen_kg * float(fila_sim['limite_inferior']):,.0f} MXN",
+                f"A ${fila_sim['limite_inferior']:.2f} MXN/kg ({mes_sel})",
+            )
+        with s2:
+            tarjeta_kpi(
+                "Escenario base (ARIMA)",
+                f"${volumen_kg * float(fila_sim['pronostico']):,.0f} MXN",
+                f"A ${fila_sim['pronostico']:.2f} MXN/kg ({mes_sel})",
+            )
+        with s3:
+            tarjeta_kpi(
+                "Escenario alto (límite sup. 95%)",
+                f"${volumen_kg * float(fila_sim['limite_superior']):,.0f} MXN",
+                f"A ${fila_sim['limite_superior']:.2f} MXN/kg ({mes_sel})",
+            )
 
         with st.expander("Ver tabla completa del pronóstico a 6 meses"):
             vista_pron = df_pron.copy()
@@ -74,8 +122,7 @@ def render() -> None:
     st.plotly_chart(fig_est, use_container_width=True)
     nota_que_significa(
         "Históricamente se observan precios promedio más altos en primavera temprana (feb–abr) y "
-        "cierre de verano (ago–sep), lo que explica por qué dividir el año en 'lluvias vs. secas' "
-        "no captura el comportamiento real del mercado."
+        "cierre de verano (ago–sep), pero la banda verde muestra que el rango entre años es amplio."
     )
 
     st.subheader("Comparación de modelos en el conjunto de prueba (may–oct 2026)")

@@ -7,6 +7,7 @@ import streamlit as st
 
 from tablero.componentes.graficas import (
     grafica_completitud_oro,
+    grafica_gauge_completitud_oro,
     grafica_linea_tiempo_capturas,
     grafica_motivos_cuarentena,
 )
@@ -76,34 +77,66 @@ def render() -> None:
         fig_cua = grafica_motivos_cuarentena(df_cua_all)
         st.plotly_chart(fig_cua, use_container_width=True)
         nota_que_significa(
-            "Cada registro que viola una regla lógica (por ejemplo, precio mínimo mayor al máximo "
-            "en SNIIM o clima faltante en corridas históricas) queda archivado en `data/cuarentena/` "
-            "con su motivo y fecha, sin contaminar los promedios ni el pronóstico."
+            "El mapa proporcional muestra que los registros que violan una regla lógica (precio mínimo "
+            "mayor al máximo en SNIIM o clima faltante en corridas históricas) quedan aislados en "
+            "`data/cuarentena/` con su motivo y fecha, sin contaminar los promedios ni el pronóstico."
         )
+
+        with st.expander("Inspeccionar registros reales en cuarentena"):
+            fuentes_cua = ["Todas", *sorted(df_cua_all["fuente"].dropna().unique().tolist())]
+            filtro_cua = st.selectbox("Filtrar cuarentena por fuente", options=fuentes_cua)
+            vista_cua = (
+                df_cua_all
+                if filtro_cua == "Todas"
+                else df_cua_all[df_cua_all["fuente"] == filtro_cua]
+            )
+            st.dataframe(vista_cua, use_container_width=True, hide_index=True)
 
     st.subheader("Línea de tiempo de capturas por fuente")
     df_bit = cargar_bitacoras_captura()
     if df_bit.empty:
         st.warning("No se encontraron bitácoras de captura en `data/bronce/*/_bitacora.csv`.")
     else:
-        fig_bit = grafica_linea_tiempo_capturas(df_bit)
+        fuentes_disp = sorted(df_bit["fuente"].unique().tolist())
+        fuentes_sel = st.multiselect(
+            "Selecciona las fuentes a mostrar en la línea de tiempo",
+            options=fuentes_disp,
+            default=fuentes_disp,
+        )
+        sub_bit = df_bit[df_bit["fuente"].isin(fuentes_sel)] if fuentes_sel else df_bit
+        fig_bit = grafica_linea_tiempo_capturas(sub_bit)
         st.plotly_chart(fig_bit, use_container_width=True)
         nota_que_significa(
-            "Muestra cada corrida registrada de SNIIM, SIAP y Open-Meteo. Los puntos en ámbar "
-            "(`no_disponible`) corresponden al ciclo 2026 del SIAP aún no publicado oficialmente."
+            "Cada punto muestra una corrida registrada de SNIIM, SIAP u Open-Meteo. Los puntos en ámbar "
+            "corresponden al ciclo 2026 del SIAP aún no publicado oficialmente (HTTP 404 esperado)."
         )
 
-    st.subheader("Completitud por columna en Capa Oro")
+    st.subheader("Completitud de la Capa Oro")
     if df_comp.empty:
         st.warning("No se encontró `data/oro/oro_serie_mensual_observatorio.parquet`.")
     else:
-        fig_comp = grafica_completitud_oro(df_comp)
-        st.plotly_chart(fig_comp, use_container_width=True)
+        n_100 = int((df_comp["completitud_pct"] == 100.0).sum())
+        n_total_cols = len(df_comp)
+        col_g, col_b = st.columns([1, 1.55])
+        with col_g:
+            st.plotly_chart(grafica_gauge_completitud_oro(global_pct), use_container_width=True)
+            st.caption(
+                f"**{n_100} de {n_total_cols} columnas** de la serie mensual están al **100 %** sin ningún faltante."
+            )
+        with col_b:
+            umbral_vista = st.slider(
+                "Explorar columnas con completitud menor o igual a (%)",
+                min_value=65,
+                max_value=100,
+                value=99,
+                step=1,
+            )
+            fig_comp = grafica_completitud_oro(df_comp, umbral_filtro=float(umbral_vista))
+            st.plotly_chart(fig_comp, use_container_width=True)
         nota_que_significa(
-            "La completitud global de Capa Oro es "
-            f"**{global_pct:.2f}%**. Los pocos faltantes en la serie mensual corresponden a rezagos "
-            "estructurales del inicio de la serie (`lag` y variaciones intermensuales/interanuales) "
-            "y al rezago oficial del SIAP para el año 2026."
+            f"La completitud global de Capa Oro es **{global_pct:.2f}%** (superando la meta del 95 %). "
+            "Las únicas 5 columnas por debajo del 100 % son rezagos estructurales del inicio de la serie "
+            "(`precio_lag_1m..3m` y variaciones), que no se imputan con cero para no distorsionar el análisis."
         )
 
     st.subheader("Descarga del dataset limpio (CC BY 4.0)")

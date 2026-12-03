@@ -30,7 +30,7 @@ def _estilo_base(fig: go.Figure, titulo: str, eje_x: str, eje_y: str) -> go.Figu
     fig.update_layout(
         title={
             "text": f"<b>{titulo}</b>",
-            "font": {"size": 16, "color": "#162213"},
+            "font": {"size": 15, "color": "#162213"},
             "x": 0.0,
             "xanchor": "left",
         },
@@ -39,14 +39,14 @@ def _estilo_base(fig: go.Figure, titulo: str, eje_x: str, eje_y: str) -> go.Figu
         template="plotly_white",
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
-        margin={"l": 18, "r": 24, "t": 56, "b": 42},
+        margin={"l": 20, "r": 32, "t": 72, "b": 56},
         legend={
             "orientation": "h",
             "yanchor": "bottom",
-            "y": -0.26,
-            "xanchor": "center",
-            "x": 0.5,
-            "bgcolor": "rgba(255,255,255,0.8)",
+            "y": 1.02,
+            "xanchor": "right",
+            "x": 1.0,
+            "bgcolor": "rgba(255,255,255,0.85)",
         },
         font={"family": "Inter, sans-serif", "size": 13, "color": "#1F2D1B"},
         hovermode="x unified",
@@ -56,13 +56,15 @@ def _estilo_base(fig: go.Figure, titulo: str, eje_x: str, eje_y: str) -> go.Figu
             "font": {"size": 13, "color": "#162213"},
         },
     )
-    fig.update_xaxes(showgrid=False, linecolor="#CBD8C4", zeroline=False)
-    fig.update_yaxes(gridcolor=COLOR_GRID, zeroline=False)
+    fig.update_xaxes(showgrid=False, linecolor="#CBD8C4", zeroline=False, automargin=True)
+    fig.update_yaxes(gridcolor=COLOR_GRID, zeroline=False, automargin=True)
     return fig
 
 
 def grafica_precio_y_pronostico(
-    df_hist: pd.DataFrame, df_pron: pd.DataFrame
+    df_hist: pd.DataFrame,
+    df_pron: pd.DataFrame,
+    mostrar_banda: bool = True,
 ) -> go.Figure:
     """Serie historica con area suave, linea de corte y pronostico ARIMA con banda 95%."""
     fig = go.Figure()
@@ -72,7 +74,7 @@ def grafica_precio_y_pronostico(
             x=df_hist["fecha"],
             y=df_hist["precio_frec_media"],
             mode="lines+markers",
-            name="Precio histórico Colima (MXN/kg)",
+            name="Histórico Colima",
             line={"color": COLOR_PRIMARIO, "width": 3, "shape": "spline", "smoothing": 0.45},
             marker={"size": 6, "color": COLOR_PRIMARIO, "line": {"width": 1.5, "color": "#FFFFFF"}},
             fill="tozeroy",
@@ -85,29 +87,29 @@ def grafica_precio_y_pronostico(
         ultima_fecha = df_hist["fecha"].iloc[-1]
         ultimo_precio = float(df_hist["precio_frec_media"].iloc[-1])
 
-        fig.add_trace(
-            go.Scatter(
-                x=df_pron["fecha"],
-                y=df_pron["limite_superior"],
-                mode="lines",
-                line={"width": 0},
-                showlegend=False,
-                hoverinfo="skip",
+        if mostrar_banda:
+            fig.add_trace(
+                go.Scatter(
+                    x=df_pron["fecha"],
+                    y=df_pron["limite_superior"],
+                    mode="lines",
+                    line={"width": 0},
+                    showlegend=False,
+                    hoverinfo="skip",
+                )
             )
-        )
-        fig.add_trace(
-            go.Scatter(
-                x=df_pron["fecha"],
-                y=df_pron["limite_inferior"],
-                mode="lines",
-                line={"width": 0},
-                fill="tonexty",
-                fillcolor=COLOR_BANDA,
-                name="Banda de predicción 95% (MXN/kg)",
-                hovertemplate="%{x|%b %Y}: rango inf. $%{y:.2f} MXN/kg<extra></extra>",
+            fig.add_trace(
+                go.Scatter(
+                    x=df_pron["fecha"],
+                    y=df_pron["limite_inferior"],
+                    mode="lines",
+                    line={"width": 0},
+                    fill="tonexty",
+                    fillcolor=COLOR_BANDA,
+                    name="Intervalo 95%",
+                    hovertemplate="%{x|%b %Y}: inf. $%{y:.2f} MXN/kg<extra></extra>",
+                )
             )
-        )
-        # Conectar suavemente el ultimo dato historico con el pronostico
         fechas_con = [ultima_fecha, *df_pron["fecha"].tolist()]
         valores_con = [ultimo_precio, *df_pron["pronostico"].tolist()]
         fig.add_trace(
@@ -115,7 +117,7 @@ def grafica_precio_y_pronostico(
                 x=fechas_con,
                 y=valores_con,
                 mode="lines+markers",
-                name="Pronóstico ARIMA(2,0,0) (MXN/kg)",
+                name="Pronóstico ARIMA(2,0,0)",
                 line={"color": COLOR_ACENTO, "width": 3, "dash": "dash"},
                 marker={"size": 7, "symbol": "diamond", "color": COLOR_ACENTO},
                 hovertemplate="%{x|%b %Y}: <b>$%{y:.2f} MXN/kg</b><extra></extra>",
@@ -130,7 +132,7 @@ def grafica_precio_y_pronostico(
 
     return _estilo_base(
         fig,
-        titulo="El precio de Colima se proyecta estable entre $21.23 y $22.78 MXN/kg en los próximos 6 meses",
+        titulo="Precio histórico de Colima y pronóstico ARIMA(2,0,0)",
         eje_x="Mes",
         eje_y="Precio frecuente (MXN/kg)",
     )
@@ -167,7 +169,7 @@ def grafica_estacionalidad_mensual(df_hist: pd.DataFrame) -> go.Figure:
             line={"width": 0},
             fill="tonexty",
             fillcolor=COLOR_BANDA_EST,
-            name="Rango observado entre años (mín–máx)",
+            name="Rango mín–máx entre años",
             hovertemplate="%{x}: mín $%{y:.2f} MXN/kg<extra></extra>",
         )
     )
@@ -176,7 +178,7 @@ def grafica_estacionalidad_mensual(df_hist: pd.DataFrame) -> go.Figure:
             x=resumen["mes_nombre"],
             y=resumen["promedio"],
             mode="lines+markers+text",
-            name="Promedio mensual (MXN/kg)",
+            name="Promedio mensual",
             line={"color": COLOR_PRIMARIO, "width": 3, "shape": "spline", "smoothing": 0.5},
             marker={"size": 9, "color": COLOR_PRIMARIO, "line": {"width": 2, "color": "#FFFFFF"}},
             text=resumen["promedio"].map(lambda v: f"${v:.1f}"),
@@ -194,7 +196,7 @@ def grafica_estacionalidad_mensual(df_hist: pd.DataFrame) -> go.Figure:
         y=media_global,
         line_dash="dot",
         line_color=COLOR_ACENTO,
-        annotation_text=f"Promedio general: ${media_global:.2f}",
+        annotation_text=f"Promedio: ${media_global:.2f}",
         annotation_position="bottom right",
     )
     return _estilo_base(
@@ -234,7 +236,6 @@ def grafica_pca_estados(
     )
     fig.update_traces(marker={"size": 9, "opacity": 0.72, "line": {"width": 0.9, "color": "#FFFFFF"}})
 
-    # Agregar centroides por estado para lectura inmediata en proyector
     centroides = df_pca.groupby("estado_nombre", as_index=False)[["PC1", "PC2"]].mean()
     for _, row in centroides.iterrows():
         est = row["estado_nombre"]
@@ -263,8 +264,8 @@ def grafica_pca_estados(
     return _estilo_base(
         fig,
         titulo="Cada estado ocupa una zona distinta por escala productiva (PC1) y clima (PC2)",
-        eje_x=f"PC1: Escala productiva, cotizaciones y calidez ({var_pc1:.1f}% varianza)",
-        eje_y=f"PC2: Lluvias y temperatura mínima ({var_pc2:.1f}% varianza)",
+        eje_x=f"PC1: Escala productiva, cotizaciones y calidez ({var_pc1:.1f}%)",
+        eje_y=f"PC2: Lluvias y temperatura mínima ({var_pc2:.1f}%)",
     )
 
 
@@ -282,7 +283,6 @@ def grafica_comparador_estados(
     for _, row in resumen.iterrows():
         est = row["estado_nombre"]
         color = PALETA_ESTADOS.get(est, COLOR_GRIS)
-        # Segmento de rango min -> max
         fig.add_trace(
             go.Scatter(
                 x=[row["minimo"], row["maximo"]],
@@ -294,7 +294,6 @@ def grafica_comparador_estados(
                 hoverinfo="skip",
             )
         )
-        # Tallo desde 0 hasta promedio
         fig.add_trace(
             go.Scatter(
                 x=[0, row["promedio"]],
@@ -331,7 +330,7 @@ def grafica_comparador_estados(
         )
     )
     max_x = float(resumen["maximo"].max()) if not resumen.empty else 1.0
-    fig.update_xaxes(range=[0, max_x * 1.22], showgrid=True, gridcolor=COLOR_GRID)
+    fig.update_xaxes(range=[0, max_x * 1.32], showgrid=True, gridcolor=COLOR_GRID)
     fig.update_yaxes(showgrid=False)
     fig.update_layout(hovermode="closest", showlegend=False)
     return _estilo_base(
@@ -343,7 +342,7 @@ def grafica_comparador_estados(
 
 
 def grafica_motivos_cuarentena(df_cua: pd.DataFrame) -> go.Figure:
-    """Grafica de dona ejecutiva con los motivos de cuarentena y total al centro."""
+    """Treemap jerarquico de motivos de cuarentena (reemplaza grafica de pastel)."""
     conteo = (
         df_cua["motivo"]
         .fillna("Sin motivo especificado")
@@ -351,85 +350,162 @@ def grafica_motivos_cuarentena(df_cua: pd.DataFrame) -> go.Figure:
         .reset_index()
     )
     conteo.columns = ["motivo", "registros"]
-    conteo["motivo_corto"] = conteo["motivo"].map(
-        lambda m: "Clima faltante (histórico integrado)"
+    conteo["categoria"] = conteo["motivo"].map(
+        lambda m: "Clima faltante (corridas históricas integradas)"
         if "clima" in str(m).lower()
-        else ("Orden lógico de precios (SNIIM)" if "orden_precios" in str(m).lower() else str(m)[:42])
+        else ("Orden lógico de precios (SNIIM)" if "orden_precios" in str(m).lower() else str(m)[:48])
     )
-    agrupado = conteo.groupby("motivo_corto", as_index=False)["registros"].sum()
+    agrupado = conteo.groupby("categoria", as_index=False)["registros"].sum()
     total = int(agrupado["registros"].sum())
 
+    labels = [f"Cuarentena total ({total})", *agrupado["categoria"].tolist()]
+    parents = ["", *[f"Cuarentena total ({total})"] * len(agrupado)]
+    values = [total, *agrupado["registros"].tolist()]
+    colores = ["#F4F7F1", "#D97706", "#2F6B1A", "#475569", "#64748B"][: len(labels)]
+
     fig = go.Figure(
-        data=[
-            go.Pie(
-                labels=agrupado["motivo_corto"],
-                values=agrupado["registros"],
-                hole=0.58,
-                marker={"colors": ["#D97706", "#2F6B1A", "#475569", "#94A3B8"]},
-                textinfo="percent+value",
-                textfont={"size": 13},
-                hovertemplate="<b>%{label}</b><br>Registros: %{value} (%{percent})<extra></extra>",
-            )
-        ]
-    )
-    fig.add_annotation(
-        text=f"<b>{total}</b><br><span style='font-size:12px;color:#53664C'>aislados</span>",
-        x=0.5,
-        y=0.5,
-        font={"size": 22, "color": "#162213"},
-        showarrow=False,
+        go.Treemap(
+            labels=labels,
+            parents=parents,
+            values=values,
+            branchvalues="total",
+            marker={"colors": colores, "line": {"width": 2, "color": "#FFFFFF"}},
+            textinfo="label+value+percent root",
+            textfont={"size": 14, "family": "Inter, sans-serif"},
+            hovertemplate="<b>%{label}</b><br>Registros: %{value} (%{percentRoot:.1%})<extra></extra>",
+        )
     )
     fig.update_layout(
         title={
-            "text": "<b>Distribución de registros enviados a cuarentena por motivo</b>",
-            "font": {"size": 16, "color": "#162213"},
+            "text": "<b>Mapa proporcional de motivos de cuarentena (Puerta Pandera)</b>",
+            "font": {"size": 15, "color": "#162213"},
             "x": 0.0,
             "xanchor": "left",
         },
-        template="plotly_white",
-        margin={"l": 16, "r": 16, "t": 54, "b": 36},
-        legend={"orientation": "h", "yanchor": "bottom", "y": -0.18, "xanchor": "center", "x": 0.5},
-        font={"family": "Inter, sans-serif", "size": 13, "color": "#1F2D1B"},
+        margin={"l": 10, "r": 10, "t": 48, "b": 12},
+        height=340,
+        font={"family": "Inter, sans-serif", "size": 13},
     )
     return fig
 
 
 def grafica_linea_tiempo_capturas(df_bit: pd.DataFrame) -> go.Figure:
-    """Linea de tiempo de capturas por fuente (SNIIM, SIAP, Clima) y resultado."""
-    colores_res = {"ok": COLOR_PRIMARIO, "no_disponible": COLOR_ACENTO, "error": "#DC2626"}
+    """Linea de tiempo limpia de capturas por fuente sin solapamiento de leyenda."""
+    etiquetas_res = {"ok": "Exitosa (ok)", "no_disponible": "SIAP 2026 no publicado", "error": "Error"}
+
+    tmp = df_bit.copy()
+    tmp["estado_legible"] = tmp["resultado"].map(lambda r: etiquetas_res.get(str(r), str(r)))
+    colores_legibles = {
+        "Exitosa (ok)": COLOR_PRIMARIO,
+        "SIAP 2026 no publicado": COLOR_ACENTO,
+        "Error": "#DC2626",
+    }
+
     fig = px.scatter(
-        df_bit,
+        tmp,
         x="fecha_utc",
         y="fuente",
-        color="resultado",
-        color_discrete_map=colores_res,
-        labels={"fecha_utc": "Fecha de captura (UTC)", "fuente": "Fuente", "resultado": "Resultado"},
+        color="estado_legible",
+        color_discrete_map=colores_legibles,
+        labels={
+            "fecha_utc": "Fecha de captura (UTC)",
+            "fuente": "Fuente pública",
+            "estado_legible": "",
+        },
     )
-    fig.update_traces(marker={"size": 11, "opacity": 0.88, "line": {"width": 1.2, "color": "#FFFFFF"}})
-    fig.update_layout(hovermode="closest")
-    return _estilo_base(
+    fig.update_traces(
+        marker={"size": 13, "opacity": 0.9, "line": {"width": 1.6, "color": "#FFFFFF"}},
+        hovertemplate="<b>%{y}</b><br>%{x|%d %b %Y %H:%M UTC}<extra></extra>",
+    )
+    fig = _estilo_base(
         fig,
         titulo="Historial de capturas registradas por fuente en Capa Bronce",
-        eje_x="Fecha (UTC)",
+        eje_x="Fecha de captura (UTC)",
         eje_y="Fuente pública",
     )
+    fig.update_layout(
+        height=340,
+        hovermode="closest",
+        legend_title_text="",
+        margin={"l": 20, "r": 24, "t": 78, "b": 60},
+    )
+    return fig
 
 
-def grafica_completitud_oro(df_comp: pd.DataFrame) -> go.Figure:
-    """Grafica Lollipop horizontal de completitud por columna frente al umbral del 95%."""
-    sub = df_comp.head(12).copy().iloc[::-1]
+def grafica_gauge_completitud_oro(global_pct: float) -> go.Figure:
+    """Velocimetro ejecutivo (Gauge) de completitud global de Capa Oro vs. umbral 95%."""
+    fig = go.Figure(
+        go.Indicator(
+            mode="gauge+number+delta",
+            value=global_pct,
+            number={"suffix": "%", "font": {"size": 36, "color": "#162213"}},
+            delta={"reference": 95.0, "suffix": "% vs meta", "increasing": {"color": COLOR_PRIMARIO}},
+            title={"text": "<b>Completitud global Capa Oro</b>", "font": {"size": 15, "color": "#162213"}},
+            gauge={
+                "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#64748B"},
+                "bar": {"color": COLOR_PRIMARIO, "thickness": 0.65},
+                "bgcolor": "#F4F7F1",
+                "borderwidth": 0,
+                "steps": [
+                    {"range": [0, 80], "color": "#FEE2E2"},
+                    {"range": [80, 95], "color": "#FEF3C7"},
+                    {"range": [95, 100], "color": "#DCFCE7"},
+                ],
+                "threshold": {
+                    "line": {"color": "#DC2626", "width": 3},
+                    "thickness": 0.85,
+                    "value": 95.0,
+                },
+            },
+        )
+    )
+    fig.update_layout(
+        height=300,
+        margin={"l": 24, "r": 24, "t": 54, "b": 18},
+        paper_bgcolor="#FFFFFF",
+        font={"family": "Inter, sans-serif"},
+    )
+    return fig
+
+
+def grafica_completitud_oro(df_comp: pd.DataFrame, umbral_filtro: float = 100.0) -> go.Figure:
+    """Grafica limpia de burbujas/progreso enfocada en columnas con faltantes (sin recortes)."""
+    sub = df_comp[df_comp["completitud_pct"] <= umbral_filtro].copy()
+    if sub.empty:
+        sub = df_comp.head(5).copy()
+    sub = sub.head(10).iloc[::-1]
 
     fig = go.Figure()
+    # Fondo de pista al 100% para dar efecto de barra de progreso ejecutiva
+    fig.add_trace(
+        go.Scatter(
+            x=[100] * len(sub),
+            y=sub["columna"],
+            mode="markers",
+            marker={"size": 1, "opacity": 0},
+            showlegend=False,
+            hoverinfo="skip",
+        )
+    )
     for _, row in sub.iterrows():
         pct = float(row["completitud_pct"])
         color = COLOR_PRIMARIO if pct >= 95.0 else COLOR_ACENTO
         fig.add_trace(
             go.Scatter(
+                x=[0, 100],
+                y=[row["columna"], row["columna"]],
+                mode="lines",
+                line={"color": "#EDF2EA", "width": 10},
+                showlegend=False,
+                hoverinfo="skip",
+            )
+        )
+        fig.add_trace(
+            go.Scatter(
                 x=[0, pct],
                 y=[row["columna"], row["columna"]],
                 mode="lines",
-                line={"color": color, "width": 3},
-                opacity=0.45,
+                line={"color": color, "width": 10},
                 showlegend=False,
                 hoverinfo="skip",
             )
@@ -449,22 +525,25 @@ def grafica_completitud_oro(df_comp: pd.DataFrame) -> go.Figure:
             textposition="middle right",
             textfont={"size": 12, "color": "#162213"},
             showlegend=False,
-            hovertemplate="<b>%{y}</b>: %{x:.2f}% completo<extra></extra>",
+            customdata=sub[["faltantes"]],
+            hovertemplate="<b>%{y}</b><br>Completitud: %{x:.2f}% (%{customdata[0]} faltantes)<extra></extra>",
         )
     )
     fig.add_vline(
         x=95.0,
         line_dash="dash",
         line_color="#DC2626",
-        annotation_text="Umbral 95%",
-        annotation_position="top right",
+        line_width=1.8,
+        annotation_text="Meta 95%",
+        annotation_position="top left",
     )
-    fig.update_xaxes(range=[0, 114], showgrid=True, gridcolor=COLOR_GRID)
-    fig.update_yaxes(showgrid=False)
-    fig.update_layout(hovermode="closest")
-    return _estilo_base(
+    fig = _estilo_base(
         fig,
-        titulo="Completitud por columna en Capa Oro (todas las demás están al 100%)",
+        titulo="Columnas con menor completitud en Capa Oro (rezagos estructurales)",
         eje_x="Completitud (%)",
-        eje_y="Columna",
+        eje_y="",
     )
+    fig.update_xaxes(range=[0, 118], showgrid=True, gridcolor=COLOR_GRID)
+    fig.update_yaxes(showgrid=False)
+    fig.update_layout(height=max(280, 42 * len(sub) + 90), hovermode="closest")
+    return fig
