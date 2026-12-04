@@ -1,6 +1,6 @@
 # Entrega E4 · Observatorio del precio del limón en Colima
 
-**Equipo:** Laura Naomi Alvarez Neri, Gonzalo Fletes Vazquez · **Etiqueta:** `e4` · **Tablero:** `PENDIENTE_URL_STREAMLIT_CLOUD` *(reemplazar al desplegar `tablero/app.py`)*
+**Equipo:** Laura Naomi Alvarez Neri, Gonzalo Fletes Vazquez · **Etiqueta:** `e4` · **Tablero:** <https://observatorio-limon-colima-b8xpvyqt6zvwk7eag2ghms.streamlit.app/>
 
 ## Resumen en tres líneas
 
@@ -12,7 +12,7 @@ El Observatorio del Precio del Limón en Colima integra fuentes públicas (SNIIM
 
 | Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
 |---|---|---|
-| Tablero público interactivo (6 vistas, lectura ligera desde Oro/pronóstico) | [`tablero/app.py`](../../tablero/app.py) · [`README.md`](../../README.md#tablero) | Validado con 6 pruebas `AppTest` de Streamlit; listo para Streamlit Community Cloud (`Python 3.12`). |
+| Tablero público interactivo (6 vistas, lectura ligera desde Oro/pronóstico) | [`tablero/app.py`](../../tablero/app.py) · [Tablero en vivo](https://observatorio-limon-colima-b8xpvyqt6zvwk7eag2ghms.streamlit.app/) | Desplegado en Streamlit Community Cloud (`Python 3.12`) y validado con 6 pruebas `AppTest`. |
 | Pipeline Medallion reproducible y optimización medida | [`src/pipeline.py`](../../src/pipeline.py) · [`docs/E3/optimizacion-antes-despues.md`](../E3/optimizacion-antes-despues.md) | 27.38 s → 22.24 s (−18.8 %); corrida del 2 dic en 15.83 s con 0 errores y 613 vínculos de linaje. |
 | Dataset publicado, datasheet, diccionario, ética/PII y licencia | [`data/entrega-e3/`](../../data/entrega-e3/) · [`docs/E3/datasheet.md`](../E3/datasheet.md) · [`docs/E3/diccionario-datos.md`](../E3/diccionario-datos.md) · [`LICENSE-DATASET.txt`](../../LICENSE-DATASET.txt) | 0 campos PII verificados en [`docs/etica-datos.md`](../etica-datos.md); alcance legal honesto de SNIIM/SIAP. |
 | Defensa técnica y Plan B de demostración en vivo | [`docs/demo/defensa-caso-negocio.md`](../demo/defensa-caso-negocio.md) · [`docs/demo/plan-contingencia.md`](../demo/plan-contingencia.md) | Incluye flujo offline reproducible y guía de dominio cruzado para ambos integrantes. |

@@ -12,8 +12,8 @@ mediante una arquitectura de capas **Bronce → Plata → Oro**.
 | E1 | Limpieza y preprocesamiento, integración, Puerta de Calidad y capa Plata | `e1` | Entregada |
 | E2 | Fuente especializada (geoespacial/clima), Capa Oro y Linaje Bronce-Plata-Oro | `e2` | Fase técnica completada |
 | E3 | Optimización, dataset limpio, licencia, análisis estadístico (Puerta 3) y relatoría | `e3` | Entregada (actualizar tag `e3` al commit final) |
-| TDL / Demo | Tablero Streamlit (6 vistas), CI en verde (61.5% cov), captura diaria y Demo Day | `main` | Completado (5/6 criterios TDL; falta URL Cloud) |
-| E4 | Reporte técnico final, relatoría final E0–E4 y ficha oficial E4 | `e4` | Documentación lista (faltan URL Cloud, video 2 min, reflexión de Gonzalo y tag `e4`) |
+| TDL / Demo | Tablero Streamlit (6 vistas en línea), CI en verde (61.5% cov), captura diaria y Demo Day | `main` | Completado (tablero publicado; 5/6 criterios TDL) |
+| E4 | Reporte técnico final, relatoría final E0–E4 y ficha oficial E4 | `e4` | Entregada ([Tablero público](https://observatorio-limon-colima-b8xpvyqt6zvwk7eag2ghms.streamlit.app/)) |
 
 Documentación de E2:
 
@@ -164,7 +164,8 @@ python src\fiabilidad.py
 
 ## Tablero
 
-**URL pública:** `TABLERO_PUBLICO_URL = "PENDIENTE_DE_PUBLICACION"` *(actualizar con el enlace de Streamlit Community Cloud una vez desplegado)*
+**URL pública:** `TABLERO_PUBLICO_URL = "https://observatorio-limon-colima-b8xpvyqt6zvwk7eag2ghms.streamlit.app/"`  
+👉 [Abrir Observatorio del Limón · Colima en línea](https://observatorio-limon-colima-b8xpvyqt6zvwk7eag2ghms.streamlit.app/)
 
 El tablero público multipágina (`tablero/app.py`) cuenta con seis vistas: **Resumen**, **Precio y pronóstico**, **Mapa de perfiles (PCA)**, **Calidad de los datos**, **Sello TDL** y **Acerca de**. Lee únicamente los CSV y Parquet precalculados en `data/` y `evidencias/`.
 
