@@ -49,22 +49,22 @@ Todos los valores siguientes provienen directamente de [`calidad/tiempo-naomi.cs
 | Integrante | Sesiones | Tiempo neto | Plan | ETL | Test | Docs | Interrupciones |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **Naomi Alvarez** | 25 | **1,619 min (26.98 h)** | 220 min (13.6 %) | 979 min (60.5 %) | 265 min (16.4 %) | 155 min (9.6 %) | 4 |
-| **Gonzalo Fletes** | 15 | **404 min (6.73 h)** | 34 min (8.4 %) | 138 min (34.2 %) | 44 min (10.9 %) | 188 min (46.5 %) | 7 |
-| **Total equipo** | **40** | **2,023 min (33.72 h)** | **254 min (12.6 %)** | **1,117 min (55.2 %)** | **309 min (15.3 %)** | **343 min (17.0 %)** | **11** |
+| **Gonzalo Fletes** | 16 | **406 min (6.77 h)** | 34 min (8.4 %) | 138 min (34.0 %) | 46 min (11.3 %) | 188 min (46.3 %) | 7 |
+| **Total equipo** | **41** | **2,025 min (33.75 h)** | **254 min (12.5 %)** | **1,117 min (55.2 %)** | **311 min (15.4 %)** | **343 min (16.9 %)** | **11** |
 
 ### 3.2 Defectos inyectados, removidos y tiempo de reparación
 
 | Integrante | Defectos | Tiempo reparación | Promedio / defecto | Fase inyectado | Fase removido | Tipos principales |
 |---|---:|---:|---:|---|---|---|
 | **Naomi Alvarez** | 10 | 105 min | **10.5 min** | ETL (6), Plan (2), Test (2) | Test (8), ETL (2) | Datos (4), Entorno (3), Codificación (2), Configuración (1) |
-| **Gonzalo Fletes** | 8 | 385 min | **48.1 min** | ETL (4), Docs (3), Test (1) | Test (5), Docs (3) | Contenido (3), Codificación (2), Automatización (1), Entorno (1), Metodología (1) |
-| **Total equipo** | **18** | **490 min** | **27.2 min** | **ETL (10), Docs (3), Test (3), Plan (2)** | **Test (13), Docs (3), ETL (2)** | **Datos (4), Entorno (4), Codificación (4), Contenido (3), Otros (3)** |
+| **Gonzalo Fletes** | 9 | 387 min | **43.0 min** | ETL (4), Docs (3), Test (2) | Test (6), Docs (3) | Contenido (3), Codificación (2), Automatización (1), Entorno (1), Metodología (1), Proceso (1) |
+| **Total equipo** | **19** | **492 min** | **25.9 min** | **ETL (10), Docs (3), Test (4), Plan (2)** | **Test (14), Docs (3), ETL (2)** | **Datos (4), Entorno (4), Codificación (4), Contenido (3), Otros (4)** |
 
 ### 3.3 Lecciones aprendidas del ciclo PSP
 
-1. **La fase `ETL` concentra 55.6 % de los defectos inyectados (10/18) y 55.2 % del tiempo total:** invertir en contratos Pandera y pruebas unitarias tempranas redujo el costo de reparación en E2–E3 (Naomi promedió 10.5 min/defecto; 13 de 18 defectos totales se removieron en `Test`).
-2. **Los defectos de entorno y automatización sin CI son los más caros:** dos defectos tempranos de Gonzalo en E0 consumieron 360 min (73.5 % del tiempo total de reparación del equipo). La incorporación de `.github/workflows/ci.yml` y `requirements.txt` completo ataca directamente esa causa raíz.
-3. **Asimetría de registro:** existe una diferencia notable en horas registradas entre integrantes (26.98 h vs. 6.73 h), lo que sugiere subregistro de sesiones cortas en etapas intermedias y refuerza la necesidad de registrar al cierre de cada bloque de trabajo.
+1. **La fase `ETL` concentra 52.6 % de los defectos inyectados (10/19) y 55.2 % del tiempo total:** invertir en contratos Pandera y pruebas unitarias tempranas redujo el costo de reparación en E2–E3 (Naomi promedió 10.5 min/defecto; 14 de 19 defectos totales se removieron en `Test`).
+2. **Los defectos de entorno y automatización sin CI son los más caros:** dos defectos tempranos de Gonzalo en E0 consumieron 360 min (73.2 % del tiempo total de reparación del equipo). La incorporación de `.github/workflows/ci.yml` y `requirements.txt` completo ataca directamente esa causa raíz.
+3. **Asimetría de registro:** existe una diferencia notable en horas registradas entre integrantes (26.98 h vs. 6.77 h), lo que sugiere subregistro de sesiones cortas en etapas intermedias y refuerza la necesidad de registrar al cierre de cada bloque de trabajo.
 
 ---
 

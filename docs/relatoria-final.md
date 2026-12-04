@@ -44,7 +44,9 @@ Consolidado de [`calidad/tiempo-Naomi.csv`](../calidad/tiempo-Naomi.csv), [`cali
 - **Calidad en los Sistemas de Información:** llevar bitácoras PSP, automatizar CI con cobertura ≥ 60 % y `gitleaks`, y evaluar el sistema bajo ISO/IEC 25010 y 25012 me enseñó que la confianza en un producto de datos se demuestra con métricas verificables y reconociendo con transparencia lo que aún está pendiente.
 
 ### Gonzalo Fletes Vazquez
-- *(Espacio reservado para la reflexión personal de Gonzalo sobre Ingeniería de Datos, Análisis Estadístico y Calidad en los Sistemas de Información — confirmar y completar antes del cierre del tag `e4`.)*
+- **Ingeniería de Datos:** Al trabajar con las capas Bronce, Plata y Oro entendí que integrar fuentes no consiste solo en unir archivos: también hay que conservar el origen de cada dato y poder repetir el proceso. La trazabilidad, las validaciones y la optimización medida hicieron que el resultado fuera más confiable y fácil de revisar.
+- **Análisis Estadístico para Ciencia de Datos:** La revisión de supuestos de la Puerta 3 me mostró que un resultado inicial puede cambiar cuando se corrige la forma de agrupar o evaluar los datos. Prefiero reportar una conclusión más limitada, respaldada por la evidencia, antes que presentar como certeza un efecto que no se sostiene.
+- **Calidad en los Sistemas de Información:** Registrar tiempos y defectos me ayudó a ver cuánto puede costar un problema de entorno o automatización y por qué conviene probar el flujo completo. Las pruebas, la integración continua y una documentación coherente hacen más sencillo detectar errores y entregar un proyecto que otras personas puedan reproducir.
 
 ---
 

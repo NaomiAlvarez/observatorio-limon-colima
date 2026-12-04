@@ -70,12 +70,12 @@ El equipo registra cada defecto siguiendo el formato PSP (`fecha, fase_inyectado
 | Integrante | Defectos registrados | Tiempo total reparación | Promedio por defecto | Tipos principales |
 |---|---:|---:|---:|---|
 | Naomi Alvarez | 10 | 105 min | 10.5 min | Datos (4), Entorno (3), Codificación (2), Configuración (1) |
-| Gonzalo Fletes | 8 | 385 min | 48.1 min | Contenido (3), Codificación (2), Automatización (1), Entorno (1), Metodología (1) |
-| **Total equipo** | **18** | **490 min** | **27.2 min** | **0 defectos críticos abiertos** |
+| Gonzalo Fletes | 9 | 387 min | 43.0 min | Contenido (3), Codificación (2), Automatización (1), Entorno (1), Metodología (1), Proceso (1) |
+| **Total equipo** | **19** | **492 min** | **25.9 min** | **0 defectos críticos abiertos** |
 
 **Política de corrección:**
 - Todo defecto de **Datos** o **Codificación** que afecte integridad de Capa Plata/Oro requiere prueba de regresión en `tests/` o regla en `src/calidad.py` (ejemplo: separación a cuarentena del registro incoherente del 2025-03-05 Colima→Cd. Obregón y normalización NFKD de acentos).
-- El tiempo medio de reparación consolidado (**27.2 min/defecto**) cumple la meta interna (≤ 30 min), aunque refleja dos defectos iniciales costosos en E0 (120 min y 240 min en configuración de automatización y entorno) que motivaron la estandarización del CI y de `requirements.txt`.
+- El tiempo medio de reparación consolidado (**25.9 min/defecto**) cumple la meta interna (≤ 30 min), aunque refleja dos defectos iniciales costosos en E0 (120 min y 240 min en configuración de automatización y entorno) que motivaron la estandarización del CI y de `requirements.txt`.
 
 ---
 
