@@ -29,7 +29,7 @@ El Observatorio del Precio del Limón en Colima integra fuentes públicas (SNIIM
 
 | Criterio de la rúbrica | Evidencia (enlace) | Nota del equipo |
 |---|---|---|
-| Reporte técnico final con normas ISO 25010/25012, IEEE 730 y PSP | [`docs/E4/reporte-tecnico-final.md`](reporte-tecnico-final.md) · [`docs/calidad/`](../calidad/) | ISO 25010 promedio 4.25/5; ISO 25012 completitud 98.56 %; 19 defectos PSP cerrados (0 críticos). |
+| Reporte técnico final con normas ISO 25010/25012, IEEE 730, cierre de auditoría y PSP | [`docs/E4/reporte-tecnico-final.md`](reporte-tecnico-final.md) · [`docs/calidad/cierre-auditoria.md`](../calidad/cierre-auditoria.md) · [`docs/calidad/`](../calidad/) | ISO 25010 promedio 4.25/5; ISO 25012 completitud 98.56 %; 7/7 hallazgos técnicos cerrados (0 críticos); 19 defectos PSP cerrados. |
 | Integración continua, cobertura ≥ 60 % y seguridad | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) · <https://github.com/NaomiAlvarez/observatorio-limon-colima/actions/runs/46995461901> | Corrida #13 en verde: `ruff`, 40 pruebas (**61.51 %** en `src/`), Pandera, `pip-audit`, `gitleaks` (0 secretos). |
 | Sello TDL honesto y modelo de negocio | [`docs/sello-tdl.md`](../sello-tdl.md) · [`data/sello/criterios.json`](../../data/sello/criterios.json) · [`docs/demo/modelo-negocio.md`](../demo/modelo-negocio.md) | 5 de 6 criterios cumplidos; disponibilidad 14 días marcada honestamente como `pendiente`. |
 

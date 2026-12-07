@@ -1,5 +1,5 @@
 {
-  "fecha_actualizacion": "2026-11-30",
+  "fecha_actualizacion": "2026-12-07",
   "sello_obtenido": false,
   "nota": "El sello TDL solo se marca como obtenido cuando los seis criterios tienen estado 'cumple' con evidencia verificada.",
   "criterios": [
@@ -7,10 +7,10 @@
       "id": "disponibilidad_14d",
       "criterio": "Disponibilidad de captura en 14 dias",
       "umbral": ">= 95% en ventana diaria de 14 dias",
-      "valor_medido": "100% aritmetico (12 eventos en 2 dias unicos; captura semanal previa)",
+      "valor_medido": "100% en 4 dias diarios consecutivos (3-6 dic, 8/8 ok; 6 dias unicos en 14d)",
       "estado": "pendiente",
-      "evidencia": "data/bronce/sniim/_bitacora.csv",
-      "observacion": "Muestra insuficiente: se requieren 14 dias consecutivos de captura diaria para validar disponibilidad."
+      "evidencia": "calidad/bitacora_ejecuciones.csv",
+      "observacion": "Captura diaria activa y sin fallos desde el 3 dic; faltan dias para completar la ventana continua de 14 dias."
     },
     {
       "id": "completitud_oro",
